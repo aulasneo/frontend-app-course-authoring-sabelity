@@ -69,6 +69,34 @@ const messages = defineMessages({
     id: 'course-authoring.studio-home.organization.input.no-options',
     defaultMessage: 'No options',
   },
+  addNewCourseBtnText: {
+    id: 'studioHome.addNewCourseBtnText',
+    defaultMessage: 'Crear Curso',
+  },
+  planLimitReachedTitle: {
+    id: 'studioHome.planLimitReachedTitle',
+    defaultMessage: 'Límite de Plan Alcanzado',
+  },
+  planLimitReachedMessage: {
+    id: 'studioHome.planLimitReachedMessage',
+    defaultMessage: 'Tu plan actual permite un máximo de {limit} cursos.',
+  },
+  planLimitReachedMessage2: {
+    id: 'studioHome.planLimitReachedMessage2',
+    defaultMessage: 'Por favor, actualiza tu plan para crear más cursos.',
+  },
+  continueBtnText: {
+    id: 'studioHome.continueBtnText',
+    defaultMessage: 'Continuar',
+  },
+  upgradePlanBtnText: {
+    id: 'studioHome.upgradePlanBtnText',
+    defaultMessage: 'Comprar Nuevo Plan',
+  },
+  headingTitle: {
+    id: 'studioHome.headingTitle',
+    defaultMessage: 'Gestión de Cursos',
+  },
 });
 
 export default messages;

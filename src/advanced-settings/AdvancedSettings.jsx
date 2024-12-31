@@ -128,6 +128,8 @@ const AdvancedSettings = ({ intl, courseId }) => {
     showSaveSettingsPrompt(true);
   };
 
+  console.log("dsdsdsd",advancedSettingsData)
+  
   return (
     <>
       <Container size="xl" className="advanced-settings px-4">

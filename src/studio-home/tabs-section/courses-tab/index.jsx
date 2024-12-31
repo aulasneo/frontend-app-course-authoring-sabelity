@@ -37,6 +37,7 @@ const CoursesTab = ({
   numPages,
   coursesCount,
   isEnabledPagination,
+  planLimit,
 }) => {
   const intl = useIntl();
   const location = useLocation();
@@ -150,6 +151,7 @@ const CoursesTab = ({
                   url={url}
                   cmsLink={cmsLink}
                   isPaginated={isEnabledPagination}
+                  planLimit={planLimit}
                 />
               ),
             )}

@@ -1,17 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import {
   Button,
   Container,
   Icon,
   Layout,
   MailtoLink,
+  ModalDialog,
   Row,
 } from '@openedx/paragon';
 import { Add as AddIcon, Error } from '@openedx/paragon/icons';
 import { injectIntl, intlShape } from '@edx/frontend-platform/i18n';
 import { StudioFooter } from '@edx/frontend-component-footer';
-import { getConfig } from '@edx/frontend-platform';
-
+import { getConfig, camelCaseObject } from '@edx/frontend-platform';
+import { getAuthenticatedUser, getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import Loading from '../generic/Loading';
 import InternetConnectionAlert from '../generic/internet-connection-alert';
 import Header from '../header';
@@ -24,8 +26,10 @@ import CreateNewCourseForm from './create-new-course-form';
 import messages from './messages';
 import { useStudioHome } from './hooks';
 import AlertMessage from '../generic/alert-message';
+import { getStudioHomeData } from './data/selectors';
 
 const StudioHome = ({ intl }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const isPaginationCoursesEnabled = getConfig().ENABLE_HOME_PAGE_COURSE_API_V2;
   const {
     isLoadingPage,
@@ -52,6 +56,44 @@ const StudioHome = ({ intl }) => {
     showNewLibraryButton,
   } = studioHomeData;
 
+  const { coursesCount } = useSelector(getStudioHomeData);
+  const [userData, setUserData] = useState('');
+  const [planLimit, setPlanLimit] = useState('');
+  const user = getAuthenticatedUser();
+
+  useEffect(() => {
+    const getUserData = async () => {
+      try {
+        const res = await getAuthenticatedHttpClient().get(
+          `${getConfig().LMS_BASE_URL}/api/user/v1/accounts/${user.username}`
+        );
+        console.log('Raw response:', res);
+        const dataComplet = camelCaseObject(res.data || res.body);
+        console.log('Processed data:', dataComplet);
+        setUserData(dataComplet)
+        setPlanLimit(dataComplet.extendedProfile[0].fieldValue);
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+      }
+    };
+    getUserData();
+  }, []);
+
+  useEffect(() => {
+    if (coursesCount >= planLimit) {
+      setIsModalOpen(true);
+    }
+  }, [coursesCount]);
+
+  const handleModalClose = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleUpgradePlan = () => {
+    console.log('Redirigiendo para comprar un nuevo plan...');
+  };
+
+
   function getHeaderButtons() {
     const headerButtons = [];
 
@@ -64,14 +106,13 @@ const StudioHome = ({ intl }) => {
         <MailtoLink to={studioRequestEmail}>{intl.formatMessage(messages.emailStaffBtnText)}</MailtoLink>,
       );
     }
-
     if (hasAbilityToCreateNewCourse) {
       headerButtons.push(
         <Button
           variant="outline-primary"
           iconBefore={AddIcon}
           size="sm"
-          disabled={showNewCourseContainer}
+          disabled={coursesCount >= planLimit || showNewCourseContainer}
           onClick={() => setShowNewCourseContainer(true)}
         >
           {intl.formatMessage(messages.addNewCourseBtnText)}
@@ -145,6 +186,7 @@ const StudioHome = ({ intl }) => {
               isShowProcessing={isShowProcessing && !isFiltered}
               dispatch={dispatch}
               isPaginationCoursesEnabled={isPaginationCoursesEnabled}
+              planLimit={planLimit}
             />
           </section>
         </Layout.Element>
@@ -157,6 +199,30 @@ const StudioHome = ({ intl }) => {
 
   return (
     <>
+      <ModalDialog
+        isOpen={isModalOpen}
+        onClose={handleModalClose}
+        title={intl.formatMessage(messages.planLimitReachedTitle)}
+        size="md"
+      >
+        <ModalDialog.Body>
+          <p>
+            {intl.formatMessage(messages.planLimitReachedMessage, { limit: planLimit })}
+          </p>
+          <p>
+            {intl.formatMessage(messages.planLimitReachedMessage2)}
+          </p>
+        </ModalDialog.Body>
+        <ModalDialog.Footer style={{ gap: '2%' }}>
+          <Button variant="outline-primary" onClick={handleModalClose}>
+            {intl.formatMessage(messages.continueBtnText)}
+          </Button>
+          <Button variant="primary" onClick={handleUpgradePlan}>
+            {intl.formatMessage(messages.upgradePlanBtnText)}
+          </Button>
+        </ModalDialog.Footer>
+      </ModalDialog>
+
       <Header isHiddenMainMenu />
       <Container size="xl" className="p-4 mt-3">
         <section className="mb-4">

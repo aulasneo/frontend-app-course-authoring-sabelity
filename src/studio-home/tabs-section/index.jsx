@@ -21,6 +21,7 @@ const TabsSection = ({
   isShowProcessing,
   dispatch,
   isPaginationCoursesEnabled,
+  planLimit
 }) => {
   const navigate = useNavigate();
   const TABS_LIST = {
@@ -66,6 +67,7 @@ const TabsSection = ({
           numPages={numPages}
           coursesCount={coursesCount}
           isEnabledPagination={isPaginationCoursesEnabled}
+          planLimit={planLimit}
         />
       </Tab>,
     );

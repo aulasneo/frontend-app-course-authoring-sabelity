@@ -29,19 +29,25 @@ const CardItem = ({
   courseKey,
   isPaginated,
   url,
+  planLimit
 }) => {
   const {
     allowCourseReruns,
     courseCreatorStatus,
     rerunCreatorStatus,
+    coursesCount,
   } = useSelector(getStudioHomeData);
+
   const courseUrl = () => new URL(url, getConfig().STUDIO_BASE_URL);
   const subtitle = isLibraries ? `${org} / ${number}` : `${org} / ${number} / ${run}`;
   const readOnlyItem = !(lmsLink || rerunLink || url);
   const showActions = !(readOnlyItem || isLibraries);
+
   const isShowRerunLink = allowCourseReruns
     && rerunCreatorStatus
-    && courseCreatorStatus === COURSE_CREATOR_STATES.granted;
+    && courseCreatorStatus === COURSE_CREATOR_STATES.granted
+    && coursesCount < planLimit;
+
   const hasDisplayName = displayName.trim().length ? displayName : courseKey;
 
   return (
@@ -69,8 +75,12 @@ const CardItem = ({
                 data-testid="toggle-dropdown"
               />
               <Dropdown.Menu>
-                {isShowRerunLink && (
+                {isShowRerunLink ? (
                   <Dropdown.Item href={trimSlashes(rerunLink)}>
+                    {messages.btnReRunText.defaultMessage}
+                  </Dropdown.Item>
+                ) : (
+                  <Dropdown.Item disabled>
                     {messages.btnReRunText.defaultMessage}
                   </Dropdown.Item>
                 )}
@@ -81,7 +91,7 @@ const CardItem = ({
             </Dropdown>
           ) : (
             <ActionRow>
-              {isShowRerunLink && (
+              {isShowRerunLink ? (
                 <Hyperlink
                   className="small"
                   destination={trimSlashes(rerunLink)}
@@ -89,6 +99,10 @@ const CardItem = ({
                 >
                   {intl.formatMessage(messages.btnReRunText)}
                 </Hyperlink>
+              ) : (
+                <span className="small text-muted">
+                  {intl.formatMessage(messages.btnReRunText)}
+                </span>
               )}
               <Hyperlink
                 className="small ml-3"
@@ -104,6 +118,7 @@ const CardItem = ({
     </Card>
   );
 };
+
 
 CardItem.defaultProps = {
   isLibraries: false,
