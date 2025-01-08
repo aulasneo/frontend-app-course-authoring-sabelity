@@ -75,15 +75,15 @@ const messages = defineMessages({
   },
   planLimitReachedTitle: {
     id: 'studioHome.planLimitReachedTitle',
-    defaultMessage: 'Límite de Plan Alcanzado',
+    defaultMessage: 'Límite de suscripción alcanzado',
   },
   planLimitReachedMessage: {
     id: 'studioHome.planLimitReachedMessage',
-    defaultMessage: 'Tu plan actual permite un máximo de {limit} cursos.',
+    defaultMessage: 'Tu suscripción actual permite un máximo de {limit} cursos.',
   },
   planLimitReachedMessage2: {
     id: 'studioHome.planLimitReachedMessage2',
-    defaultMessage: 'Por favor, actualiza tu plan para crear más cursos.',
+    defaultMessage: 'Por favor, actualiza tu suscripción para crear más cursos.',
   },
   continueBtnText: {
     id: 'studioHome.continueBtnText',
@@ -91,7 +91,7 @@ const messages = defineMessages({
   },
   upgradePlanBtnText: {
     id: 'studioHome.upgradePlanBtnText',
-    defaultMessage: 'Comprar Nuevo Plan',
+    defaultMessage: 'Nueva Suscripción',
   },
   headingTitle: {
     id: 'studioHome.headingTitle',

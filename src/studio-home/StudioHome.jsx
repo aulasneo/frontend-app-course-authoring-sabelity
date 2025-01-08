@@ -90,9 +90,13 @@ const StudioHome = ({ intl }) => {
   };
 
   const handleUpgradePlan = () => {
-    console.log('Redirigiendo para comprar un nuevo plan...');
+    const redirectUpgradePlan = `${getConfig().SABELITY_URL}`;
+    if (redirectUpgradePlan) {
+      window.location.href = redirectUpgradePlan;
+    } else {
+      console.error('Redirect URL is undefined');
+    }
   };
-
 
   function getHeaderButtons() {
     const headerButtons = [];
@@ -131,7 +135,7 @@ const StudioHome = ({ intl }) => {
           variant="outline-primary"
           iconBefore={AddIcon}
           size="sm"
-          disabled={showNewCourseContainer}
+          disabled={coursesCount >= planLimit || showNewCourseContainer}
           href={libraryHref}
           data-testid="new-library-button"
         >
@@ -139,6 +143,24 @@ const StudioHome = ({ intl }) => {
         </Button>,
       );
     }
+
+    headerButtons.push(
+      <Button
+        variant="primary"
+        size="sm"
+        onClick={() => {
+          const redirectUpgradePlan = `${getConfig().SABELITY_URL}`;
+          if (redirectUpgradePlan) {
+            window.location.href = redirectUpgradePlan;
+          } else {
+            console.error('Redirect URL is undefined');
+          }
+        }}
+        style={{ marginLeft: '8px' }}
+      >
+        {intl.formatMessage(messages.upgradePlanBtnText)}
+      </Button>,
+    );
 
     return headerButtons;
   }
@@ -206,10 +228,10 @@ const StudioHome = ({ intl }) => {
         size="md"
       >
         <ModalDialog.Body>
-          <p>
+          <p className='modal-dialog'>
             {intl.formatMessage(messages.planLimitReachedMessage, { limit: planLimit })}
           </p>
-          <p>
+          <p className='modal-dialog'>
             {intl.formatMessage(messages.planLimitReachedMessage2)}
           </p>
         </ModalDialog.Body>
