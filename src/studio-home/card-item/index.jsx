@@ -246,7 +246,7 @@ CardItem.propTypes = {
   isLibraries: PropTypes.bool,
   courseKey: PropTypes.string,
   isPaginated: PropTypes.bool,
-  planLimit: PropTypes.number.isRequired,
+  planLimit: PropTypes.string.isRequired,
 };
 
 export default injectIntl(CardItem);

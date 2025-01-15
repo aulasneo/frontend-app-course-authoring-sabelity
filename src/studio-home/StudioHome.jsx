@@ -58,26 +58,32 @@ const StudioHome = ({ intl }) => {
 
   const { coursesCount } = useSelector(getStudioHomeData);
   const [userData, setUserData] = useState('');
-  const [planLimit, setPlanLimit] = useState('');
+  const [planLimit, setPlanLimit] = useState();
   const user = getAuthenticatedUser();
 
-  useEffect(() => {
-    const getUserData = async () => {
-      try {
-        const res = await getAuthenticatedHttpClient().get(
-          `${getConfig().LMS_BASE_URL}/api/user/v1/accounts/${user.username}`
-        );
-        console.log('Raw response:', res);
-        const dataComplet = camelCaseObject(res.data || res.body);
-        console.log('Processed data:', dataComplet);
-        setUserData(dataComplet)
-        setPlanLimit(dataComplet.extendedProfile[0].fieldValue);
-      } catch (error) {
-        console.error('Error fetching user data:', error);
-      }
-    };
-    getUserData();
-  }, []);
+ useEffect(() => {
+  const getUserData = async () => {
+    try {
+      const res = await getAuthenticatedHttpClient().get(
+        `${getConfig().LMS_BASE_URL}/api/user/v1/accounts/${user.username}`
+      );
+      const dataComplet = camelCaseObject(res.data || res.body);
+      setUserData(dataComplet);
+      const extendedProfile = dataComplet.extendedProfile || [];
+      const fieldValue = extendedProfile[0]?.fieldValue || '';
+      setPlanLimit(fieldValue);
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+    }
+  };
+  getUserData();
+}, []);
+
+useEffect(() => {
+  if (planLimit === null || planLimit == '' || planLimit == 0 ){
+    handleUpgradePlan();
+  }
+},[planLimit]);
 
   useEffect(() => {
     if (coursesCount >= planLimit) {
