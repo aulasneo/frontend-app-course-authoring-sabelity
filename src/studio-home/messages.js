@@ -97,6 +97,62 @@ const messages = defineMessages({
     id: 'studioHome.headingTitle',
     defaultMessage: 'Gestión de Cursos',
   },
+  confirmDeleteTitle: {
+    id: 'cardItem.confirmDeleteTitle',
+    defaultMessage: 'Borrar Courso',
+  },
+  confirmDeleteBody: {
+    id: 'cardItem.confirmDeleteBody',
+    defaultMessage: '¿Estás seguro de que deseas eliminar el curso "{displayName}"?',
+  },
+  confirmDeleteBody2: {
+    id: 'cardItem.confirmDeleteBody2',
+    defaultMessage: 'Esta acción eliminara los siguientes datos y no se podra deshacer.',
+  },
+  nextConfirmButton: {
+    id: 'cardItem.nextConfirmButton',
+    defaultMessage: 'Si, Continuar',
+  },
+  finalDeleteTitle: {
+    id: 'cardItem.finalDeleteTitle',
+    defaultMessage: 'Estás realmente seguro?',
+  },
+  finalConfirmBody: {
+    id: 'cardItem.finalDeleteBody',
+    defaultMessage: 'Esta es tu última oportunidad para confirmar la eliminación del curso "{displayName}".',
+  },
+  confirmDeleteButton: {
+    id: 'cardItem.confirmDeleteButton',
+    defaultMessage: 'Si, Borrar',
+  },
+  cancelButton: {
+    id: 'cardItem.cancelButton',
+    defaultMessage: 'Cancelar',
+  },
+  deleteCourseButton: {
+    id: 'cardItem.deleteCourseButton',
+    defaultMessage: 'Borrar Courso',
+  },
+  liDetails1: {
+    id: 'studio.home.liDetails1',
+    defaultMessage: 'Curso: "{displayName}".'
+  },
+  liDetails2: {
+    id: 'studio.home.liDetails2',
+    defaultMessage: 'Datos asociados al curso'
+  },
+  liDetails3: {
+    id: 'studio.home.liDetails3',
+    defaultMessage: 'Historial de los alumnos'
+  },
+  liDetails4: {
+    id: 'studio.home.liDetails4',
+    defaultMessage: 'Información de progresos'
+  },
+  liDetails5: {
+    id: 'studio.home.liDetails5',
+    defaultMessage: 'Certificados'
+  }
 });
 
 export default messages;
