@@ -61,11 +61,28 @@ const CardItem = ({
   };
 
  // Funcion para borrar el curso
-  const handleConfirmDelete = () => {
-    console.log(`Deleting course with key: ${courseKey}`);
-    setShowConfirmModal(false);
-  };
+ const handleConfirmDelete = async () => {
+  const deleteUrl = `${getConfig().CMS_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
 
+  try {
+    const response = await fetch(deleteUrl, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+
+    if (response.ok) {
+      console.log(`Course with key: ${courseKey} deleted successfully.`);
+    } else {
+      console.error(`Failed to delete course: ${courseKey}`, await response.text());
+    }
+  } catch (error) {
+    console.error(`Error deleting course: ${courseKey}`, error);
+  } finally {
+    setShowConfirmModal(false);
+  }
+};
   const courseUrl = () => new URL(url, getConfig().STUDIO_BASE_URL);
   const subtitle = isLibraries ? `${org} / ${number}` : `${org} / ${number} / ${run}`;
   const readOnlyItem = !(lmsLink || rerunLink || url);
