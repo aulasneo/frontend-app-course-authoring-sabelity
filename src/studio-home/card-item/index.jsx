@@ -42,6 +42,8 @@ const CardItem = ({
 
   const [showModal, setShowModal] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
 
   const handleDeleteClick = () => {
     setShowModal(true);
@@ -60,29 +62,35 @@ const CardItem = ({
     setShowConfirmModal(false);
   };
 
- // Funcion para borrar el curso
- const handleConfirmDelete = async () => {
-  const deleteUrl = `${getConfig().CMS_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
+  const handleCloseFeedbackModal = () => {
+    setShowFeedbackModal(false);
+  };
 
-  try {
-    const response = await fetch(deleteUrl, {
-      method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+  const handleConfirmDelete = async () => {
+    const deleteUrl = `${getConfig().CMS_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
 
-    if (response.ok) {
-      console.log(`Course with key: ${courseKey} deleted successfully.`);
-    } else {
-      console.error(`Failed to delete course: ${courseKey}`, await response.text());
+    try {
+      const response = await fetch(deleteUrl, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
+      } else {
+        const errorText = await response.text();
+        setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
+      }
+    } catch (error) {
+      setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
+    } finally {
+      setShowConfirmModal(false); // Cerrar modal de confirmación
+      setShowFeedbackModal(true); // Abrir modal de retroalimentación
     }
-  } catch (error) {
-    console.error(`Error deleting course: ${courseKey}`, error);
-  } finally {
-    setShowConfirmModal(false);
-  }
-};
+  };
+
   const courseUrl = () => new URL(url, getConfig().STUDIO_BASE_URL);
   const subtitle = isLibraries ? `${org} / ${number}` : `${org} / ${number} / ${run}`;
   const readOnlyItem = !(lmsLink || rerunLink || url);
@@ -177,14 +185,15 @@ const CardItem = ({
         />
       </Card>
 
+      {/* Modal de confirmación */}
       {showModal && (
         <ModalDialog
-          className= "p-4"
+          className="p-4"
           title={intl.formatMessage(messages.confirmDeleteTitle)}
           isOpen={showModal}
           onClose={handleCloseModal}
         >
-          <ModalDialog.Body >
+          <ModalDialog.Body>
             <p>{intl.formatMessage(messages.confirmDeleteBody, { displayName })}</p>
             <p>{intl.formatMessage(messages.confirmDeleteBody2, { displayName })}</p>
             <ul>
@@ -196,25 +205,20 @@ const CardItem = ({
             </ul>
           </ModalDialog.Body>
           <ModalDialog.Footer style={{ gap: '2%' }}>
-            <Button
-              variant="danger"
-              onClick={handleOpenConfirmModal}
-            >
+            <Button variant="danger" onClick={handleOpenConfirmModal}>
               {intl.formatMessage(messages.nextConfirmButton)}
             </Button>
-            <Button
-              variant="secondary"
-              onClick={handleCloseModal}
-            >
+            <Button variant="secondary" onClick={handleCloseModal}>
               {intl.formatMessage(messages.cancelButton)}
             </Button>
           </ModalDialog.Footer>
         </ModalDialog>
       )}
 
+      {/* Modal final de eliminación */}
       {showConfirmModal && (
         <ModalDialog
-         className= "p-4"
+          className="p-4"
           title={intl.formatMessage(messages.finalDeleteTitle)}
           isOpen={showConfirmModal}
           onClose={handleCloseConfirmModal}
@@ -223,17 +227,30 @@ const CardItem = ({
             <p>{intl.formatMessage(messages.finalConfirmBody, { displayName })}</p>
           </ModalDialog.Body>
           <ModalDialog.Footer style={{ gap: '2%' }}>
-            <Button
-              variant="danger"
-              onClick={handleConfirmDelete}
-            >
+            <Button variant="danger" onClick={handleConfirmDelete}>
               {intl.formatMessage(messages.confirmDeleteButton)}
             </Button>
-            <Button
-              variant="secondary"
-              onClick={handleCloseConfirmModal}
-            >
+            <Button variant="secondary" onClick={handleCloseConfirmModal}>
               {intl.formatMessage(messages.cancelButton)}
+            </Button>
+          </ModalDialog.Footer>
+        </ModalDialog>
+      )}
+
+      {/* Modal de retroalimentación */}
+      {showFeedbackModal && (
+        <ModalDialog
+          className="p-4"
+          title="Resultado de la operación"
+          isOpen={showFeedbackModal}
+          onClose={handleCloseFeedbackModal}
+        >
+          <ModalDialog.Body>
+            <p>{feedbackMessage}</p>
+          </ModalDialog.Body>
+          <ModalDialog.Footer>
+            <Button variant="primary" onClick={handleCloseFeedbackModal}>
+              Aceptar
             </Button>
           </ModalDialog.Footer>
         </ModalDialog>
