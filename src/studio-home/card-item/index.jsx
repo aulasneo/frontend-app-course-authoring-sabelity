@@ -67,8 +67,7 @@ const CardItem = ({
   };
 
   const handleConfirmDelete = async () => {
-    const deleteUrl = `${getConfig().CMS_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
-
+    const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
     try {
       const response = await fetch(deleteUrl, {
         method: 'GET',
@@ -86,8 +85,8 @@ const CardItem = ({
     } catch (error) {
       setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
     } finally {
-      setShowConfirmModal(false); // Cerrar modal de confirmación
-      setShowFeedbackModal(true); // Abrir modal de retroalimentación
+      setShowConfirmModal(false); 
+      setShowFeedbackModal(true);
     }
   };
 
