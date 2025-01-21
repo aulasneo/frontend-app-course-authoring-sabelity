@@ -66,51 +66,41 @@ const CardItem = ({
     setShowFeedbackModal(false);
   };
 
-  // const handleConfirmDelete = async () => {
-  //   const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
-  //   try {
-  //     const response = await fetch(deleteUrl, {
-  //       method: 'GET',
-  //       headers: {
-  //         'Content-Type': 'application/json',
-  //       },
-  //       credentials: 'include'
-  //     });
-
-  //     if (response.ok) {
-  //       setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
-  //     } else {
-  //       const errorText = await response.text();
-  //       setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
-  //     }
-  //   } catch (error) {
-  //     setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
-  //   } finally {
-  //     setShowConfirmModal(false); 
-  //     setShowFeedbackModal(true);
-  //   }
-  // };
-
   const handleConfirmDelete = async () => {
-  const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
-  try {
-    const httpClient = getAuthenticatedHttpClient();
-    const response = await httpClient.get(deleteUrl);
+    const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
+    try {
+      const httpClient = getAuthenticatedHttpClient();
+  
+      const response = await httpClient.get(deleteUrl, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+      });
 
-    if (response.status === 204) {
-      setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
-    } else {
-      const errorText = await response.text();
-      setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
+      if (response.status === 204) {
+        setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
+      } else if (response.status === 200) {
+        const successText = await response.text();
+        setFeedbackMessage(
+          `El curso con clave "${courseKey}" se eliminó correctamente. ${successText}`
+        );
+      } else {
+        const errorText = await response.text();
+        setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
+      }
+    } catch (error) {
+      setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
+    } finally {
+      setShowConfirmModal(false);
+      setShowFeedbackModal(true);
+  
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
     }
-  } catch (error) {
-    setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
-  } finally {
-    setShowConfirmModal(false);
-    setShowFeedbackModal(true);
-  }
-};
-
+  };
+  
   const courseUrl = () => new URL(url, getConfig().STUDIO_BASE_URL);
   const subtitle = isLibraries ? `${org} / ${number}` : `${org} / ${number} / ${run}`;
   const readOnlyItem = !(lmsLink || rerunLink || url);
