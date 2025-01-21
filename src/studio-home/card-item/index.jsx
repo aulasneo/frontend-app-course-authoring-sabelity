@@ -13,7 +13,7 @@ import {
 import { DeleteForever, MoreHoriz } from '@openedx/paragon/icons';
 import { injectIntl, intlShape } from '@edx/frontend-platform/i18n';
 import { getConfig } from '@edx/frontend-platform';
-
+import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { COURSE_CREATOR_STATES } from '../../constants';
 import { getStudioHomeData } from '../data/selectors';
 import messages from '../messages';
@@ -66,29 +66,50 @@ const CardItem = ({
     setShowFeedbackModal(false);
   };
 
-  const handleConfirmDelete = async () => {
-    const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
-    try {
-      const response = await fetch(deleteUrl, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+  // const handleConfirmDelete = async () => {
+  //   const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
+  //   try {
+  //     const response = await fetch(deleteUrl, {
+  //       method: 'GET',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+  //       credentials: 'include'
+  //     });
 
-      if (response.ok) {
-        setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
-      } else {
-        const errorText = await response.text();
-        setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
-      }
-    } catch (error) {
-      setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
-    } finally {
-      setShowConfirmModal(false); 
-      setShowFeedbackModal(true);
+  //     if (response.ok) {
+  //       setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
+  //     } else {
+  //       const errorText = await response.text();
+  //       setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
+  //     }
+  //   } catch (error) {
+  //     setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
+  //   } finally {
+  //     setShowConfirmModal(false); 
+  //     setShowFeedbackModal(true);
+  //   }
+  // };
+
+  const handleConfirmDelete = async () => {
+  const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
+  try {
+    const httpClient = getAuthenticatedHttpClient();
+    const response = await httpClient.get(deleteUrl);
+
+    if (response.status === 204) {
+      setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
+    } else {
+      const errorText = await response.text();
+      setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
     }
-  };
+  } catch (error) {
+    setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
+  } finally {
+    setShowConfirmModal(false);
+    setShowFeedbackModal(true);
+  }
+};
 
   const courseUrl = () => new URL(url, getConfig().STUDIO_BASE_URL);
   const subtitle = isLibraries ? `${org} / ${number}` : `${org} / ${number} / ${run}`;
