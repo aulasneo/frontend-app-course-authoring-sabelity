@@ -61,32 +61,57 @@ const StudioHome = ({ intl }) => {
   const [planLimit, setPlanLimit] = useState();
   const user = getAuthenticatedUser();
 
- useEffect(() => {
-  const getUserData = async () => {
-    try {
-      const res = await getAuthenticatedHttpClient().get(
-        `${getConfig().LMS_BASE_URL}/api/user/v1/accounts/${user.username}`
-      );
-      const dataComplet = camelCaseObject(res.data || res.body);
-      setUserData(dataComplet);
-      const extendedProfile = dataComplet.extendedProfile || [];
-      const fieldValue = extendedProfile[0]?.fieldValue || '';
-      setPlanLimit(fieldValue);
-    } catch (error) {
-      console.error('Error fetching user data:', error);
-    }
-  };
-  getUserData();
-}, []);
+  useEffect(() => {
+    const getUserData = async () => {
+      try {
+        const res = await getAuthenticatedHttpClient().get(
+          `${getConfig().LMS_BASE_URL}/api/user/v1/accounts/${user.username}`
+        );
+        const dataComplet = camelCaseObject(res.data || res.body);
+        setUserData(dataComplet);
+        const extendedProfile = dataComplet.extendedProfile || [];
+        const fieldValue = extendedProfile[0]?.fieldValue || '';
+        setPlanLimit(fieldValue);
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+      }
+    };
+    getUserData();
+  }, []);
 
-useEffect(() => {
-  if (planLimit === null || planLimit == '' || planLimit == 0 ){
-    handleUpgradePlan();
+  const getCookieValue = (name) => {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.startsWith(name + '=')) {
+        return cookie.substring(name.length + 1);
+      }
+    }
+    return null;
+  };
+
+  const jwtToken = getCookieValue('edx-jwt-cookie-header-payload');
+
+  let isSuperuser = false;
+
+  if (jwtToken) {
+    try {
+      const payload = jwtToken.split('.')[1];
+      const decodedPayload = JSON.parse(atob(payload));
+      isSuperuser = decodedPayload.superuser;
+    } catch (error) {
+      console.error('Error decoding JWT token:', error);
+    }
   }
-},[planLimit]);
 
   useEffect(() => {
-    if (coursesCount >= planLimit) {
+    if (!isSuperuser && (planLimit === null || planLimit === '' || planLimit === 0)) {
+      handleUpgradePlan();
+    }
+  }, [planLimit]);
+
+  useEffect(() => {
+    if (!isSuperuser && coursesCount >= planLimit) {
       setIsModalOpen(true);
     }
   }, [coursesCount]);
@@ -116,13 +141,16 @@ useEffect(() => {
         <MailtoLink to={studioRequestEmail}>{intl.formatMessage(messages.emailStaffBtnText)}</MailtoLink>,
       );
     }
+
+    const canCreateCourse = isSuperuser || (coursesCount < planLimit && !showNewCourseContainer);
+
     if (hasAbilityToCreateNewCourse) {
       headerButtons.push(
         <Button
           variant="outline-primary"
           iconBefore={AddIcon}
           size="sm"
-          disabled={coursesCount >= planLimit || showNewCourseContainer}
+          disabled={!canCreateCourse}
           onClick={() => setShowNewCourseContainer(true)}
         >
           {intl.formatMessage(messages.addNewCourseBtnText)}
@@ -141,7 +169,7 @@ useEffect(() => {
           variant="outline-primary"
           iconBefore={AddIcon}
           size="sm"
-          disabled={coursesCount >= planLimit || showNewCourseContainer}
+          disabled={!canCreateCourse}
           href={libraryHref}
           data-testid="new-library-button"
         >
@@ -154,14 +182,7 @@ useEffect(() => {
       <Button
         variant="primary"
         size="sm"
-        onClick={() => {
-          const redirectUpgradePlan = `${getConfig().SABELITY_URL}`;
-          if (redirectUpgradePlan) {
-            window.location.href = redirectUpgradePlan;
-          } else {
-            console.error('Redirect URL is undefined');
-          }
-        }}
+        onClick={handleUpgradePlan}
         style={{ marginLeft: '8px' }}
       >
         {intl.formatMessage(messages.upgradePlanBtnText)}
