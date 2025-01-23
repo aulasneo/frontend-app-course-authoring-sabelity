@@ -42,8 +42,14 @@ const CardItem = ({
 
   const [showModal, setShowModal] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const [feedbackMessage, setFeedbackMessage] = useState("");
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+
+  const fieldName = 'org';
+  const searchParams = new URLSearchParams(location.search);
+  const orgURLValue = searchParams.get(fieldName) || '';
+
+console.log(orgURLValue)
 
   const handleDeleteClick = () => {
     setShowModal(true);
@@ -70,39 +76,38 @@ const CardItem = ({
     const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
     try {
       const httpClient = getAuthenticatedHttpClient();
-  
       const response = await httpClient.get(deleteUrl, {
         headers: {
           'Content-Type': 'application/json',
         },
         credentials: 'include',
       });
-
-      if (response.status === 204) {
-        setFeedbackMessage(`El curso con clave "${courseKey}" se eliminó correctamente.`);
-      } else if (response.status === 200) {
-        const successText = await response.text();
-        setFeedbackMessage(
-          `El curso con clave "${courseKey}" se eliminó correctamente. ${successText}`
-        );
+  
+      if (response.status === 204 || response.status === 200) {
+        setFeedbackMessage(`El curso "${courseKey}" se eliminó correctamente.`);
       } else {
-        const errorText = await response.text();
-        setFeedbackMessage(`Error al eliminar el curso: ${errorText || 'Error desconocido.'}`);
+        setFeedbackMessage(
+          `Error al eliminar el curso "${courseKey}" || 'Error desconocido.'`
+        );
       }
     } catch (error) {
-      setFeedbackMessage(`Error al eliminar el curso: ${error.message || 'Error desconocido.'}`);
+      setFeedbackMessage(
+        `Error al eliminar el curso "${courseKey}": ${error.message || 'Error desconocido.'}`
+      );
     } finally {
       setShowConfirmModal(false);
       setShowFeedbackModal(true);
-  
       setTimeout(() => {
         window.location.reload();
       }, 1000);
     }
   };
   
+
   const courseUrl = () => new URL(url, getConfig().STUDIO_BASE_URL);
-  const subtitle = isLibraries ? `${org} / ${number}` : `${org} / ${number} / ${run}`;
+  const subtitle = isLibraries
+    ? `${org} / ${number}`
+    : `${org} / ${number} / ${run}`;
   const readOnlyItem = !(lmsLink || rerunLink || url);
   const showActions = !(readOnlyItem || isLibraries);
 
@@ -134,8 +139,8 @@ const CardItem = ({
           subtitle={subtitle}
           actions={
             <>
-              {showActions && (
-                isPaginated ? (
+              {showActions &&
+                (isPaginated ? (
                   <Dropdown>
                     <Dropdown.Toggle
                       as={IconButton}
@@ -181,10 +186,9 @@ const CardItem = ({
                       {intl.formatMessage(messages.viewLiveBtnText)}
                     </Hyperlink>
                   </ActionRow>
-                )
-              )}
+                ))}
               <IconButton
-                style={{ fontSize: '27px' }}
+                style={{ fontSize: "27px" }}
                 variant="danger"
                 iconAs={DeleteForever}
                 onClick={handleDeleteClick}
@@ -204,17 +208,23 @@ const CardItem = ({
           onClose={handleCloseModal}
         >
           <ModalDialog.Body>
-            <p>{intl.formatMessage(messages.confirmDeleteBody, { displayName })}</p>
-            <p>{intl.formatMessage(messages.confirmDeleteBody2, { displayName })}</p>
+            <p>
+              {intl.formatMessage(messages.confirmDeleteBody, { displayName })}
+            </p>
+            <p>
+              {intl.formatMessage(messages.confirmDeleteBody2, { displayName })}
+            </p>
             <ul>
-              <li>{intl.formatMessage(messages.liDetails1, { displayName })}</li>
+              <li>
+                {intl.formatMessage(messages.liDetails1, { displayName })}
+              </li>
               <li>{intl.formatMessage(messages.liDetails2)}</li>
               <li>{intl.formatMessage(messages.liDetails3)}</li>
               <li>{intl.formatMessage(messages.liDetails4)}</li>
               <li>{intl.formatMessage(messages.liDetails5)}</li>
             </ul>
           </ModalDialog.Body>
-          <ModalDialog.Footer style={{ gap: '2%' }}>
+          <ModalDialog.Footer style={{ gap: "2%" }}>
             <Button variant="danger" onClick={handleOpenConfirmModal}>
               {intl.formatMessage(messages.nextConfirmButton)}
             </Button>
@@ -234,9 +244,11 @@ const CardItem = ({
           onClose={handleCloseConfirmModal}
         >
           <ModalDialog.Body>
-            <p>{intl.formatMessage(messages.finalConfirmBody, { displayName })}</p>
+            <p>
+              {intl.formatMessage(messages.finalConfirmBody, { displayName })}
+            </p>
           </ModalDialog.Body>
-          <ModalDialog.Footer style={{ gap: '2%' }}>
+          <ModalDialog.Footer style={{ gap: "2%" }}>
             <Button variant="danger" onClick={handleConfirmDelete}>
               {intl.formatMessage(messages.confirmDeleteButton)}
             </Button>
@@ -272,10 +284,10 @@ const CardItem = ({
 CardItem.defaultProps = {
   isLibraries: false,
   isPaginated: false,
-  courseKey: '',
-  rerunLink: '',
-  lmsLink: '',
-  run: '',
+  courseKey: "",
+  rerunLink: "",
+  lmsLink: "",
+  run: "",
 };
 
 CardItem.propTypes = {
