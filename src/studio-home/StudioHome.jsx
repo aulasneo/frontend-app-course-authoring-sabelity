@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import {
+  Alert,
   Button,
   Container,
   Icon,
   Layout,
   MailtoLink,
-  ModalDialog,
   Row,
 } from '@openedx/paragon';
 import { Add as AddIcon, Error } from '@openedx/paragon/icons';
@@ -29,7 +29,7 @@ import AlertMessage from '../generic/alert-message';
 import { getStudioHomeData } from './data/selectors';
 
 const StudioHome = ({ intl }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAlertVisible, setIsAlertVisible] = useState(false);
   const isPaginationCoursesEnabled = getConfig().ENABLE_HOME_PAGE_COURSE_API_V2;
   const {
     isLoadingPage,
@@ -57,7 +57,6 @@ const StudioHome = ({ intl }) => {
   } = studioHomeData;
 
   const { coursesCount } = useSelector(getStudioHomeData);
-  const [userData, setUserData] = useState('');
   const [planLimit, setPlanLimit] = useState();
   const user = getAuthenticatedUser();
 
@@ -68,7 +67,6 @@ const StudioHome = ({ intl }) => {
           `${getConfig().LMS_BASE_URL}/api/user/v1/accounts/${user.username}`
         );
         const dataComplet = camelCaseObject(res.data || res.body);
-        setUserData(dataComplet);
         const extendedProfile = dataComplet.extendedProfile || [];
         const fieldValue = extendedProfile[0]?.fieldValue || '';
         setPlanLimit(fieldValue);
@@ -112,13 +110,9 @@ const StudioHome = ({ intl }) => {
 
   useEffect(() => {
     if (!isSuperuser && coursesCount >= planLimit) {
-      setIsModalOpen(true);
+      setIsAlertVisible(true);
     }
   }, [coursesCount]);
-
-  const handleModalClose = () => {
-    setIsModalOpen(false);
-  };
 
   const handleUpgradePlan = () => {
     const redirectUpgradePlan = `${getConfig().SABELITY_URL}`;
@@ -248,30 +242,6 @@ const StudioHome = ({ intl }) => {
 
   return (
     <>
-      <ModalDialog
-        isOpen={isModalOpen}
-        onClose={handleModalClose}
-        title={intl.formatMessage(messages.planLimitReachedTitle)}
-        size="md"
-      >
-        <ModalDialog.Body>
-          <p className='modal-dialog'>
-            {intl.formatMessage(messages.planLimitReachedMessage, { limit: planLimit })}
-          </p>
-          <p className='modal-dialog'>
-            {intl.formatMessage(messages.planLimitReachedMessage2)}
-          </p>
-        </ModalDialog.Body>
-        <ModalDialog.Footer style={{ gap: '2%' }}>
-          <Button variant="outline-primary" onClick={handleModalClose}>
-            {intl.formatMessage(messages.continueBtnText)}
-          </Button>
-          <Button variant="primary" onClick={handleUpgradePlan}>
-            {intl.formatMessage(messages.upgradePlanBtnText)}
-          </Button>
-        </ModalDialog.Footer>
-      </ModalDialog>
-
       <Header isHiddenMainMenu />
       <Container size="xl" className="p-4 mt-3">
         <section className="mb-4">
@@ -281,6 +251,26 @@ const StudioHome = ({ intl }) => {
                 title={intl.formatMessage(messages.headingTitle, { studioShortName: studioShortName || 'Studio' })}
                 headerActions={headerButtons}
               />
+              {isAlertVisible && (
+                <Alert
+                  variant="danger"
+                  dismissible
+                  onClose={() => setIsAlertVisible(false)}
+                  className="alert-content-plan mt-4"
+                >
+                  <div>
+                  {intl.formatMessage(messages.planLimitReachedMessage, { limit: planLimit, coursesCount: coursesCount})}
+                    <a
+                      variant="primary"
+                      size="sm"
+                      className="btn-suscribe-plan"
+                      onClick={handleUpgradePlan}
+                    >
+                      {intl.formatMessage(messages.upgradePlanBtn)}
+                    </a>
+                  </div>
+                </Alert>
+              )}
             </section>
           </article>
           {getMainBody()}

@@ -79,11 +79,7 @@ const messages = defineMessages({
   },
   planLimitReachedMessage: {
     id: 'studioHome.planLimitReachedMessage',
-    defaultMessage: 'Tu suscripción actual permite un máximo de {limit} cursos.',
-  },
-  planLimitReachedMessage2: {
-    id: 'studioHome.planLimitReachedMessage2',
-    defaultMessage: 'Por favor, actualiza tu suscripción para crear más cursos.',
+    defaultMessage: 'Tu suscripción actual permite un máximo de {limit} cursos. Actualmente has creado {coursesCount} cursos. Por favor, actualiza tu suscripción para crear nuevos cursos.',
   },
   continueBtnText: {
     id: 'studioHome.continueBtnText',
@@ -92,6 +88,10 @@ const messages = defineMessages({
   upgradePlanBtnText: {
     id: 'studioHome.upgradePlanBtnText',
     defaultMessage: 'Nueva Suscripción',
+  },
+  upgradePlanBtn: {
+    id: 'studioHome.upgradePlanBtn',
+    defaultMessage: 'Suscríbete Aquí',
   },
   headingTitle: {
     id: 'studioHome.headingTitle',
