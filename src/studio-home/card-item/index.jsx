@@ -42,14 +42,8 @@ const CardItem = ({
 
   const [showModal, setShowModal] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [feedbackMessage, setFeedbackMessage] = useState("");
+  const [feedbackMessage, setFeedbackMessage] = useState('');
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
-
-  const fieldName = 'org';
-  const searchParams = new URLSearchParams(location.search);
-  const orgURLValue = searchParams.get(fieldName) || '';
-
-console.log(orgURLValue)
 
   const handleDeleteClick = () => {
     setShowModal(true);
@@ -102,7 +96,6 @@ console.log(orgURLValue)
       }, 1000);
     }
   };
-  
 
   const courseUrl = () => new URL(url, getConfig().STUDIO_BASE_URL);
   const subtitle = isLibraries
