@@ -7,6 +7,7 @@ import {
   Icon,
   Layout,
   MailtoLink,
+  ModalDialog,
   Row,
 } from '@openedx/paragon';
 import { Add as AddIcon, Error } from '@openedx/paragon/icons';
@@ -91,7 +92,6 @@ const StudioHome = ({ intl }) => {
   const jwtToken = getCookieValue('edx-jwt-cookie-header-payload');
 
   let isSuperuser = false;
-
   if (jwtToken) {
     try {
       const payload = jwtToken.split('.')[1];
@@ -106,13 +106,13 @@ const StudioHome = ({ intl }) => {
     if (!isSuperuser && (planLimit === null || planLimit === '' || planLimit === 0)) {
       handleUpgradePlan();
     }
-  }, [planLimit]);
+  }, [planLimit, isSuperuser]);
 
   useEffect(() => {
     if (!isSuperuser && coursesCount >= planLimit) {
       setIsAlertVisible(true);
     }
-  }, [coursesCount]);
+  }, [coursesCount, planLimit, isSuperuser]);
 
   const handleUpgradePlan = () => {
     const redirectUpgradePlan = `${getConfig().SABELITY_URL}`;
@@ -172,16 +172,16 @@ const StudioHome = ({ intl }) => {
       );
     }
 
-    headerButtons.push(
-      <Button
-        variant="primary"
-        size="sm"
-        onClick={handleUpgradePlan}
-        style={{ marginLeft: '8px' }}
-      >
-        {intl.formatMessage(messages.upgradePlanBtnText)}
-      </Button>,
-    );
+    // headerButtons.push(
+    //   <Button
+    //     variant="primary"
+    //     size="sm"
+    //     onClick={handleUpgradePlan}
+    //     style={{ marginLeft: '8px' }}
+    //   >
+    //     {intl.formatMessage(messages.upgradePlanBtnText)}
+    //   </Button>,
+    // );
 
     return headerButtons;
   }
@@ -251,26 +251,37 @@ const StudioHome = ({ intl }) => {
                 title={intl.formatMessage(messages.headingTitle, { studioShortName: studioShortName || 'Studio' })}
                 headerActions={headerButtons}
               />
-              {isAlertVisible && (
-                <Alert
-                  variant="danger"
-                  dismissible
-                  onClose={() => setIsAlertVisible(false)}
-                  className="alert-content-plan mt-4"
-                >
-                  <div>
-                  {intl.formatMessage(messages.planLimitReachedMessage, { limit: planLimit, coursesCount: coursesCount})}
-                    <a
-                      variant="primary"
-                      size="sm"
-                      className="btn-suscribe-plan"
-                      onClick={handleUpgradePlan}
-                    >
-                      {intl.formatMessage(messages.upgradePlanBtn)}
-                    </a>
-                  </div>
-                </Alert>
-              )}
+              <ModalDialog
+                isOpen={isAlertVisible}
+                title={intl.formatMessage(messages.planLimitReachedTitle)}
+                size="medium"
+                onClose={() => setIsAlertVisible(false)}
+                className="alert-content-plan mt-4"
+              >
+                <ModalDialog.Body>
+                  <div className='p-4.5'>
+                    <h4>
+                      {intl.formatMessage(messages.planLimitReachedMessage, { limit: planLimit, coursesCount })}
+                    </h4>
+                    <p>
+                      {intl.formatMessage(messages.planLimitReachedMessage2, { limit: planLimit, coursesCount })}
+                    </p>
+                    <p>
+                      {intl.formatMessage(messages.planLimitReachedMessage3)}
+                    </p>
+                 </div>
+                </ModalDialog.Body>
+                <ModalDialog.Footer>
+                  <Button className="mr-3" variant="primary" onClick={handleUpgradePlan}>
+                    {intl.formatMessage(messages.upgradePlanBtn)}
+                  </Button>
+                  <Button variant="primary" onClick={() => setIsAlertVisible(false)}>
+                    {intl.formatMessage(messages.cancelButton)}
+                  </Button>
+
+                </ModalDialog.Footer>
+              </ModalDialog>
+
             </section>
           </article>
           {getMainBody()}
