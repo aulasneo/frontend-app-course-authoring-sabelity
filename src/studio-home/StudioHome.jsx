@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import {
-  Alert,
   Button,
   Container,
   Icon,
@@ -123,69 +122,66 @@ const StudioHome = ({ intl }) => {
     }
   };
 
-  function getHeaderButtons() {
-    const headerButtons = [];
-
-    if (isFailedLoadingPage || !userIsActive) {
-      return headerButtons;
-    }
-
-    if (isShowEmailStaff) {
-      headerButtons.push(
-        <MailtoLink to={studioRequestEmail}>{intl.formatMessage(messages.emailStaffBtnText)}</MailtoLink>,
-      );
-    }
-
-    const canCreateCourse = isSuperuser || (coursesCount < planLimit && !showNewCourseContainer);
-
-    if (hasAbilityToCreateNewCourse) {
-      headerButtons.push(
-        <Button
-          variant="outline-primary"
-          iconBefore={AddIcon}
-          size="sm"
-          disabled={!canCreateCourse}
-          onClick={() => setShowNewCourseContainer(true)}
-        >
-          {intl.formatMessage(messages.addNewCourseBtnText)}
-        </Button>,
-      );
-    }
-
-    if (showNewLibraryButton) {
-      let libraryHref = `${getConfig().STUDIO_BASE_URL}/home_library`;
-      if (redirectToLibraryAuthoringMfe) {
-        libraryHref = `${libraryAuthoringMfeUrl}/create`;
+    const getHeaderButtons = () => {
+      const headerButtons = [];
+    
+      if (isFailedLoadingPage || !userIsActive) {
+        return headerButtons;
+      }
+    
+      if (isShowEmailStaff) {
+        headerButtons.push(
+          <MailtoLink to={studioRequestEmail}>
+            {intl.formatMessage(messages.emailStaffBtnText)}
+          </MailtoLink>,
+        );
+      }
+    
+      if (hasAbilityToCreateNewCourse) {
+        headerButtons.push(
+          <Button
+            variant="outline-primary"
+            iconBefore={AddIcon}
+            size="sm"
+            onClick={() => {
+              if (!isSuperuser && coursesCount >= planLimit) {
+                setIsAlertVisible(true);
+              } else {
+                setShowNewCourseContainer(true);
+              }
+            }}
+          >
+            {intl.formatMessage(messages.addNewCourseBtnText)}
+          </Button>,
+        );
       }
 
-      headerButtons.push(
-        <Button
-          variant="outline-primary"
-          iconBefore={AddIcon}
-          size="sm"
-          disabled={!canCreateCourse}
-          href={libraryHref}
-          data-testid="new-library-button"
-        >
-          {intl.formatMessage(messages.addNewLibraryBtnText)}
-        </Button>,
-      );
-    }
-
-    // headerButtons.push(
-    //   <Button
-    //     variant="primary"
-    //     size="sm"
-    //     onClick={handleUpgradePlan}
-    //     style={{ marginLeft: '8px' }}
-    //   >
-    //     {intl.formatMessage(messages.upgradePlanBtnText)}
-    //   </Button>,
-    // );
-
-    return headerButtons;
-  }
-
+      if (showNewLibraryButton) {
+        const libraryHref = redirectToLibraryAuthoringMfe
+          ? `${libraryAuthoringMfeUrl}/create`
+          : `${getConfig().STUDIO_BASE_URL}/home_library`;
+    
+        headerButtons.push(
+          <Button
+            variant="outline-primary"
+            iconBefore={AddIcon}
+            size="sm"
+            data-testid="new-library-button"
+            onClick={() => {
+              if (!isSuperuser && coursesCount >= planLimit) {
+                setIsAlertVisible(true);
+              } else {
+                window.location.href = libraryHref;
+              }
+            }}
+          >
+            {intl.formatMessage(messages.addNewLibraryBtnText)}
+          </Button>,
+        );
+      }
+      return headerButtons;
+    };
+    
   const headerButtons = userIsActive ? getHeaderButtons() : [];
   if (isLoadingPage && !isFiltered) {
     return (<Loading />);
@@ -278,10 +274,8 @@ const StudioHome = ({ intl }) => {
                   <Button variant="primary" onClick={() => setIsAlertVisible(false)}>
                     {intl.formatMessage(messages.cancelButton)}
                   </Button>
-
                 </ModalDialog.Footer>
               </ModalDialog>
-
             </section>
           </article>
           {getMainBody()}
