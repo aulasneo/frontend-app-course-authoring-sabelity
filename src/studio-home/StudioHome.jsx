@@ -101,11 +101,11 @@ const StudioHome = ({ intl }) => {
     }
   }
 
-  useEffect(() => {
-    if (!isSuperuser && (planLimit === null || planLimit === '' || planLimit === 0)) {
-      handleUpgradePlan();
-    }
-  }, [planLimit, isSuperuser]);
+  // useEffect(() => {
+  //   if (!isSuperuser && (planLimit === null || planLimit === '' || planLimit === 0)) {
+  //     handleUpgradePlan();
+  //   }
+  // }, [planLimit, isSuperuser]);
 
   useEffect(() => {
     if (!isSuperuser && coursesCount >= planLimit) {
