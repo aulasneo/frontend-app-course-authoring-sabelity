@@ -38,6 +38,10 @@ const CoursesTab = ({
   coursesCount,
   isEnabledPagination,
   planLimit,
+  isSuperuser,
+  isAlertVisible,
+  setIsAlertVisible,
+  handleUpgradePlan,
 }) => {
   const intl = useIntl();
   const location = useLocation();
@@ -171,6 +175,12 @@ const CoursesTab = ({
             hasAbilityToCreateCourse={hasAbilityToCreateCourse}
             showNewCourseContainer={showNewCourseContainer}
             onClickNewCourse={onClickNewCourse}
+            planLimit={planLimit}
+            coursesCount={coursesCount}
+            isSuperuser={isSuperuser}
+            isAlertVisible={isAlertVisible}
+            setIsAlertVisible={setIsAlertVisible}
+            handleUpgradePlan={handleUpgradePlan}
           />
         )
         )}

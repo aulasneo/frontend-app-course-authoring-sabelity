@@ -107,11 +107,11 @@ const StudioHome = ({ intl }) => {
   //   }
   // }, [planLimit, isSuperuser]);
 
-  useEffect(() => {
-    if (!isSuperuser && coursesCount >= planLimit) {
-      setIsAlertVisible(true);
-    }
-  }, [coursesCount, planLimit, isSuperuser]);
+  // useEffect(() => {
+  //   if (!isSuperuser && coursesCount >= planLimit) {
+  //     setIsAlertVisible(true);
+  //   }
+  // }, [coursesCount, planLimit, isSuperuser]);
 
   const handleUpgradePlan = () => {
     const redirectUpgradePlan = `${getConfig().SABELITY_URL}`;
@@ -226,6 +226,10 @@ const StudioHome = ({ intl }) => {
               dispatch={dispatch}
               isPaginationCoursesEnabled={isPaginationCoursesEnabled}
               planLimit={planLimit}
+              isSuperuser={isSuperuser}
+              isAlertVisible={isAlertVisible}
+              setIsAlertVisible={setIsAlertVisible}
+              handleUpgradePlan={handleUpgradePlan}
             />
           </section>
         </Layout.Element>

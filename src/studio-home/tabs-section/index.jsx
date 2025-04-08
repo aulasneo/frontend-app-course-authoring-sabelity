@@ -21,7 +21,11 @@ const TabsSection = ({
   isShowProcessing,
   dispatch,
   isPaginationCoursesEnabled,
-  planLimit
+  planLimit,
+  isSuperuser,
+  isAlertVisible,
+  setIsAlertVisible,
+  handleUpgradePlan,
 }) => {
   const navigate = useNavigate();
   const TABS_LIST = {
@@ -68,6 +72,10 @@ const TabsSection = ({
           coursesCount={coursesCount}
           isEnabledPagination={isPaginationCoursesEnabled}
           planLimit={planLimit}
+          isSuperuser={isSuperuser}
+          isAlertVisible={isAlertVisible}
+          setIsAlertVisible={setIsAlertVisible}
+          handleUpgradePlan={handleUpgradePlan}
         />
       </Tab>,
     );
