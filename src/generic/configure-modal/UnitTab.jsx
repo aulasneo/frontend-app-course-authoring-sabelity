@@ -22,10 +22,16 @@ const UnitTab = ({
     selectedPartitionIndex,
     selectedGroups,
     discussionEnabled,
+    discussionEnabled,
   } = values;
 
   const handleVisibilityChange = (e) => {
+  const handleVisibilityChange = (e) => {
     setFieldValue('isVisibleToStaffOnly', e.target.checked);
+  };
+
+  const handleDiscussionChange = (e) => {
+    setFieldValue('discussionEnabled', e.target.checked);
   };
 
   const handleDiscussionChange = (e) => {
@@ -48,7 +54,9 @@ const UnitTab = ({
       {!isXBlockComponent && (
         <>
           <h4 className="mt-3"><FormattedMessage {...messages.unitVisibility} /></h4>
+          <h4 className="mt-3"><FormattedMessage {...messages.unitVisibility} /></h4>
           <hr />
+          <Form.Checkbox checked={isVisibleToStaffOnly} onChange={handleVisibilityChange} data-testid="unit-visibility-checkbox">
           <Form.Checkbox checked={isVisibleToStaffOnly} onChange={handleVisibilityChange} data-testid="unit-visibility-checkbox">
             <FormattedMessage {...messages.hideFromLearners} />
           </Form.Checkbox>
@@ -148,6 +156,7 @@ UnitTab.propTypes = {
   isXBlockComponent: PropTypes.bool,
   values: PropTypes.shape({
     isVisibleToStaffOnly: PropTypes.bool.isRequired,
+    discussionEnabled: PropTypes.bool.isRequired,
     discussionEnabled: PropTypes.bool.isRequired,
     selectedPartitionIndex: PropTypes.oneOfType([
       PropTypes.string,

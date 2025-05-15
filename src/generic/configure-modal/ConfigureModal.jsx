@@ -29,6 +29,7 @@ const ConfigureModal = ({
   enableProctoredExams,
   isXBlockComponent,
   isSelfPaced,
+  isSelfPaced,
 }) => {
   const intl = useIntl();
   const {
@@ -59,6 +60,7 @@ const ConfigureModal = ({
     supportsOnboarding,
     showReviewRules,
     onlineProctoringRules,
+    discussionEnabled,
     discussionEnabled,
   } = currentItemData;
 
@@ -101,6 +103,7 @@ const ConfigureModal = ({
     selectedPartitionIndex: userPartitionInfo?.selectedPartitionIndex,
     selectedGroups: getSelectedGroups(),
     discussionEnabled,
+    discussionEnabled,
   };
 
   const validationSchema = Yup.object().shape({
@@ -130,6 +133,7 @@ const ConfigureModal = ({
     ).nullable(true),
     selectedPartitionIndex: Yup.number().integer(),
     selectedGroups: Yup.array().of(Yup.string()),
+    discussionEnabled: Yup.boolean(),
     discussionEnabled: Yup.boolean(),
   });
 
@@ -266,6 +270,7 @@ const ConfigureModal = ({
       hasCloseButton
       isFullscreenOnMobile
       isOverflowVisible={false}
+      isOverflowVisible={false}
     >
       <div data-testid="configure-modal">
         <ModalDialog.Header className="configure-modal__header">
@@ -366,8 +371,10 @@ ConfigureModal.propTypes = {
     showReviewRules: PropTypes.bool,
     onlineProctoringRules: PropTypes.string,
     discussionEnabled: PropTypes.bool.isRequired,
+    discussionEnabled: PropTypes.bool.isRequired,
   }).isRequired,
   isXBlockComponent: PropTypes.bool,
+  isSelfPaced: PropTypes.bool.isRequired,
   isSelfPaced: PropTypes.bool.isRequired,
 };
 
