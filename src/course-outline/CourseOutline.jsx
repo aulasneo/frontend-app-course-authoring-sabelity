@@ -9,7 +9,6 @@ import {
   Row,
   TransitionReplace,
   Toast,
-  Toast,
 } from '@openedx/paragon';
 import { Helmet } from 'react-helmet';
 import {
@@ -22,7 +21,6 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { useLocation } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 
 import { LoadingSpinner } from '../generic/Loading';
@@ -57,11 +55,9 @@ import {
 import { useCourseOutline } from './hooks';
 import messages from './messages';
 import { getTagsExportFile } from './data/api';
-import { getTagsExportFile } from './data/api';
 
 const CourseOutline = ({ courseId }) => {
   const intl = useIntl();
-  const location = useLocation();
   const location = useLocation();
 
   const {
@@ -464,7 +460,6 @@ const CourseOutline = ({ courseId }) => {
           onConfigureSubmit={handleConfigureItemSubmit}
           currentItemData={currentItemData}
           enableProctoredExams={enableProctoredExams}
-          isSelfPaced={statusBarData.isSelfPaced}
           isSelfPaced={statusBarData.isSelfPaced}
         />
         <DeleteModal

@@ -29,7 +29,6 @@ const ConfigureModal = ({
   enableProctoredExams,
   isXBlockComponent,
   isSelfPaced,
-  isSelfPaced,
 }) => {
   const intl = useIntl();
   const {
@@ -60,7 +59,6 @@ const ConfigureModal = ({
     supportsOnboarding,
     showReviewRules,
     onlineProctoringRules,
-    discussionEnabled,
     discussionEnabled,
   } = currentItemData;
 
@@ -269,7 +267,6 @@ const ConfigureModal = ({
       onClose={onClose}
       hasCloseButton
       isFullscreenOnMobile
-      isOverflowVisible={false}
       isOverflowVisible={false}
     >
       <div data-testid="configure-modal">

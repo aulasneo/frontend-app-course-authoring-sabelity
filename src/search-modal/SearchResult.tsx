@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { getConfig, getPath } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
@@ -36,7 +37,6 @@ function getUnitUrlSuffix(hit: ContentHit): string {
 function getUnitComponentUrlSuffix(hit: ContentHit): string {
   const { breadcrumbs, contextKey, usageKey } = hit;
   if (breadcrumbs.length > 1) {
-    let parent = breadcrumbs[breadcrumbs.length - 1];
     let parent = breadcrumbs[breadcrumbs.length - 1];
 
     if ('usageKey' in parent) {
@@ -78,13 +78,9 @@ function getUrlSuffix(hit: ContentHit): string {
   }
 
   // Check if the parent is a unit or a library component in a unit
-  // Check if the parent is a unit or a library component in a unit
   if (breadcrumbs.length > 1) {
     const parent = breadcrumbs[breadcrumbs.length - 1];
 
-    if ('usageKey' in parent && (
-      parent.usageKey.includes('type@vertical') || parent.usageKey.includes('type@library_content'))
-    ) {
     if ('usageKey' in parent && (
       parent.usageKey.includes('type@vertical') || parent.usageKey.includes('type@library_content'))
     ) {
