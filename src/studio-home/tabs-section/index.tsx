@@ -27,6 +27,11 @@ const TabsSection = ({
   isPaginationCoursesEnabled,
   librariesV1Enabled,
   librariesV2Enabled,
+  isSuperuser,
+  isAlertVisible,
+  setIsAlertVisible,
+  handleUpgradePlan,
+  planLimit,
 }) => {
   const dispatch = useDispatch();
   const intl = useIntl();
@@ -100,6 +105,11 @@ const TabsSection = ({
           numPages={numPages}
           coursesCount={coursesCount}
           isEnabledPagination={isPaginationCoursesEnabled}
+          planLimit={planLimit}
+          isSuperuser={isSuperuser}
+          isAlertVisible={isAlertVisible}
+          setIsAlertVisible={setIsAlertVisible}
+          handleUpgradePlan={handleUpgradePlan}
         />
       </Tab>,
     );

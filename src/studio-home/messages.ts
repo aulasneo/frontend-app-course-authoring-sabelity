@@ -69,6 +69,98 @@ const messages = defineMessages({
     id: 'course-authoring.studio-home.organization.input.no-options',
     defaultMessage: 'No options',
   },
+  addNewCourseBtnText2: {
+    id: 'studioHome.addNewCourseBtnText',
+    defaultMessage: 'Crear Curso',
+  },
+  planLimitReachedTitle: {
+    id: 'studioHome.planLimitReachedTitle',
+    defaultMessage: 'Límite de suscripción alcanzado',
+  },
+  planLimitReachedMessage: {
+    id: 'studioHome.planLimitReachedMessage',
+    defaultMessage: 'Tu suscripción actual permite un máximo de {limit} cursos.',
+  },
+  planLimitReachedMessage2: {
+    id: 'studioHome.planLimitReachedMessage2',
+    defaultMessage: 'Actualmente has creado {coursesCount} cursos.',
+  },
+  planLimitReachedMessage3: {
+    id: 'studioHome.planLimitReachedMessage3',
+    defaultMessage: 'Por favor, actualiza tu suscripción para crear nuevos cursos.',
+  },
+  continueBtnText: {
+    id: 'studioHome.continueBtnText',
+    defaultMessage: 'Continuar',
+  },
+  upgradePlanBtnText: {
+    id: 'studioHome.upgradePlanBtnText',
+    defaultMessage: 'Nueva Suscripción',
+  },
+  upgradePlanBtn: {
+    id: 'studioHome.upgradePlanBtn',
+    defaultMessage: 'Suscríbete Aquí',
+  },
+  headingTitle2: {
+    id: 'studioHome.headingTitle',
+    defaultMessage: 'Gestión de Cursos',
+  },
+  confirmDeleteTitle: {
+    id: 'cardItem.confirmDeleteTitle',
+    defaultMessage: 'Borrar Courso',
+  },
+  confirmDeleteBody: {
+    id: 'cardItem.confirmDeleteBody',
+    defaultMessage: '¿Estás seguro de que deseas eliminar el curso "{displayName}"?',
+  },
+  confirmDeleteBody2: {
+    id: 'cardItem.confirmDeleteBody2',
+    defaultMessage: 'Esta acción eliminara los siguientes datos y no se podra deshacer.',
+  },
+  nextConfirmButton: {
+    id: 'cardItem.nextConfirmButton',
+    defaultMessage: 'Si, Continuar',
+  },
+  finalDeleteTitle: {
+    id: 'cardItem.finalDeleteTitle',
+    defaultMessage: 'Estás realmente seguro?',
+  },
+  finalConfirmBody: {
+    id: 'cardItem.finalDeleteBody',
+    defaultMessage: 'Esta es tu última oportunidad para confirmar la eliminación del curso "{displayName}".',
+  },
+  confirmDeleteButton: {
+    id: 'cardItem.confirmDeleteButton',
+    defaultMessage: 'Si, Borrar',
+  },
+  cancelButton: {
+    id: 'cardItem.cancelButton',
+    defaultMessage: 'Cancelar',
+  },
+  deleteCourseButton: {
+    id: 'cardItem.deleteCourseButton',
+    defaultMessage: 'Borrar Courso',
+  },
+  liDetails1: {
+    id: 'studio.home.liDetails1',
+    defaultMessage: 'Curso: "{displayName}".'
+  },
+  liDetails2: {
+    id: 'studio.home.liDetails2',
+    defaultMessage: 'Datos asociados al curso'
+  },
+  liDetails3: {
+    id: 'studio.home.liDetails3',
+    defaultMessage: 'Historial de los alumnos'
+  },
+  liDetails4: {
+    id: 'studio.home.liDetails4',
+    defaultMessage: 'Información de progresos'
+  },
+  liDetails5: {
+    id: 'studio.home.liDetails5',
+    defaultMessage: 'Certificados'
+  }
 });
 
 export default messages;

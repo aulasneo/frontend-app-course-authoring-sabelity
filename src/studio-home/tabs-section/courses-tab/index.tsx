@@ -44,6 +44,11 @@ interface Props {
   numPages: number;
   coursesCount: number;
   isEnabledPagination?: boolean;
+  planLimit: number;
+  isSuperuser: boolean;
+  isAlertVisible: boolean;
+  setIsAlertVisible: (visible: boolean) => void;
+  handleUpgradePlan: () => void;
 }
 
 const CoursesTab: React.FC<Props> = ({
@@ -56,6 +61,11 @@ const CoursesTab: React.FC<Props> = ({
   numPages = 0,
   coursesCount = 0,
   isEnabledPagination = false,
+  planLimit,
+  isSuperuser,
+  isAlertVisible,
+  setIsAlertVisible,
+  handleUpgradePlan,
 }) => {
   const dispatch = useDispatch();
   const intl = useIntl();
@@ -74,7 +84,7 @@ const CoursesTab: React.FC<Props> = ({
   ].includes(courseCreatorStatus);
   const locationValue = location.search ?? '';
 
-  const handlePageSelected = (page) => {
+  const handlePageSelected = (page: number) => {
     const {
       search,
       order,
@@ -119,99 +129,105 @@ const CoursesTab: React.FC<Props> = ({
     );
   }
 
-  return (
-    isFailed && !isFiltered ? (
-      <AlertMessage
-        variant="danger"
-        description={(
-          <Row className="m-0 align-items-center">
-            <Icon src={Error} className="text-danger-500 mr-1" />
-            <span data-testid="error-failed-message">{intl.formatMessage(messages.courseTabErrorMessage)}</span>
-          </Row>
-        )}
-      />
-    ) : (
-      <div className="courses-tab-container">
-        {isShowProcessing && !isEnabledPagination && <ProcessingCourses />}
-        {isEnabledPagination && (
-          <div className="d-flex flex-row justify-content-between my-4">
-            <CoursesFilters dispatch={dispatch} locationValue={locationValue} isLoading={isLoading} />
-            <p data-testid="pagination-info">
-              {intl.formatMessage(messages.coursesPaginationInfo, {
-                length: coursesDataItems.length,
-                total: coursesCount,
-              })}
-            </p>
-          </div>
-        )}
-        {hasCourses ? (
-          <>
-            {coursesDataItems.map(
-              ({
-                courseKey,
-                displayName,
-                lmsLink,
-                org,
-                rerunLink,
-                number,
-                run,
-                url,
-              }) => (
-                <CardItem
-                  key={courseKey}
-                  courseKey={courseKey}
-                  displayName={displayName}
-                  lmsLink={lmsLink}
-                  rerunLink={rerunLink}
-                  org={org}
-                  number={number}
-                  run={run}
-                  url={url}
-                  isPaginated={isEnabledPagination}
-                />
-              ),
-            )}
-
-            {numPages > 1 && isEnabledPagination && (
-              <Pagination
-                className="d-flex justify-content-center"
-                paginationLabel="pagination navigation"
-                pageCount={numPages}
-                currentPage={currentPage}
-                onPageSelect={handlePageSelected}
-              />
-            )}
-          </>
-        ) : (!optimizationEnabled && isNotFilteringCourses && (
+  return isFailed && !isFiltered ? (
+    <AlertMessage
+      variant="danger"
+      description={(
+        <Row className="m-0 align-items-center">
+          <Icon src={Error} className="text-danger-500 mr-1" />
+          <span data-testid="error-failed-message">
+            {intl.formatMessage(messages.courseTabErrorMessage)}
+          </span>
+        </Row>
+      )}
+    />
+  ) : (
+    <div className="courses-tab-container">
+      {isShowProcessing && !isEnabledPagination && <ProcessingCourses />}
+      {isEnabledPagination && (
+        <div className="d-flex flex-row justify-content-between my-4">
+          <CoursesFilters dispatch={dispatch} locationValue={locationValue} isLoading={isLoading} />
+          <p data-testid="pagination-info">
+            {intl.formatMessage(messages.coursesPaginationInfo, {
+              length: coursesDataItems.length,
+              total: coursesCount,
+            })}
+          </p>
+        </div>
+      )}
+      {hasCourses ? (
+        <>
+          {coursesDataItems.map(({
+            courseKey,
+            displayName,
+            lmsLink,
+            org,
+            rerunLink,
+            number,
+            run,
+            url,
+          }) => (
+            <CardItem
+              key={courseKey}
+              courseKey={courseKey}
+              displayName={displayName}
+              lmsLink={lmsLink}
+              rerunLink={rerunLink}
+              org={org}
+              number={number}
+              run={run}
+              url={url}
+              isPaginated={isEnabledPagination}
+              planLimit={planLimit}
+            />
+          ))}
+          {numPages > 1 && isEnabledPagination && (
+            <Pagination
+              className="d-flex justify-content-center"
+              paginationLabel="pagination navigation"
+              pageCount={numPages}
+              currentPage={currentPage}
+              onPageSelect={handlePageSelected}
+            />
+          )}
+        </>
+      ) : (
+        !optimizationEnabled && isNotFilteringCourses && (
           <ContactAdministrator
             hasAbilityToCreateCourse={hasAbilityToCreateCourse}
             showNewCourseContainer={showNewCourseContainer}
             onClickNewCourse={onClickNewCourse}
+            planLimit={planLimit}
+            coursesCount={coursesCount}
+            isSuperuser={isSuperuser}
+            isAlertVisible={isAlertVisible}
+            setIsAlertVisible={setIsAlertVisible}
+            handleUpgradePlan={handleUpgradePlan}
           />
         )
-        )}
+      )}
 
-        {isFiltered && !hasCourses && !isLoading && (
-          <Alert className="mt-4">
-            <Alert.Heading>
-              {intl.formatMessage(messages.coursesTabCourseNotFoundAlertTitle)}
-            </Alert.Heading>
-            <p data-testid="courses-not-found-alert">
-              {intl.formatMessage(messages.coursesTabCourseNotFoundAlertMessage)}
-            </p>
-            <Button variant="primary" onClick={handleCleanFilters}>
-              {intl.formatMessage(messages.coursesTabCourseNotFoundAlertCleanFiltersButton)}
-            </Button>
-          </Alert>
-        )}
-        {showCollapsible && (
-          <CollapsibleStateWithAction
-            state={courseCreatorStatus}
-            className="mt-3"
-          />
-        )}
-      </div>
-    )
+      {isFiltered && !hasCourses && !isLoading && (
+        <Alert className="mt-4">
+          <Alert.Heading>
+            {intl.formatMessage(messages.coursesTabCourseNotFoundAlertTitle)}
+          </Alert.Heading>
+          <p data-testid="courses-not-found-alert">
+            {intl.formatMessage(messages.coursesTabCourseNotFoundAlertMessage)}
+          </p>
+          <Button variant="primary" onClick={handleCleanFilters}>
+            {intl.formatMessage(messages.coursesTabCourseNotFoundAlertCleanFiltersButton)}
+          </Button>
+        </Alert>
+      )}
+
+      {showCollapsible && (
+        <CollapsibleStateWithAction
+          state={courseCreatorStatus}
+          className="mt-3"
+        />
+      )}
+    </div>
   );
 };
 
