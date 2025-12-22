@@ -71,95 +71,107 @@ const messages = defineMessages({
   },
   addNewCourseBtnText2: {
     id: 'studioHome.addNewCourseBtnText',
-    defaultMessage: 'Crear Curso',
+    defaultMessage: 'Create course',
   },
   planLimitReachedTitle: {
     id: 'studioHome.planLimitReachedTitle',
-    defaultMessage: 'Límite de suscripción alcanzado',
+    defaultMessage: 'Subscription limit reached',
   },
   planLimitReachedMessage: {
     id: 'studioHome.planLimitReachedMessage',
-    defaultMessage: 'Tu suscripción actual permite un máximo de {limit} cursos.',
+    defaultMessage: 'Your current subscription allows a maximum of {limit} courses.',
   },
   planLimitReachedMessage2: {
     id: 'studioHome.planLimitReachedMessage2',
-    defaultMessage: 'Actualmente has creado {coursesCount} cursos.',
+    defaultMessage: 'You have currently created {coursesCount} courses.',
   },
   planLimitReachedMessage3: {
     id: 'studioHome.planLimitReachedMessage3',
-    defaultMessage: 'Por favor, actualiza tu suscripción para crear nuevos cursos.',
+    defaultMessage: 'Please upgrade your subscription to create new courses.',
+  },
+  summaryTotalCoursesLabel: {
+    id: 'studioHome.summaryTotalCoursesLabel',
+    defaultMessage: 'Total courses:',
+  },
+  summaryCoursesInUseLabel: {
+    id: 'studioHome.summaryCoursesInUseLabel',
+    defaultMessage: 'Courses in use:',
+  },
+  summaryAvailableCoursesLabel: {
+    id: 'studioHome.summaryAvailableCoursesLabel',
+    defaultMessage: 'Available courses:',
   },
   continueBtnText: {
     id: 'studioHome.continueBtnText',
-    defaultMessage: 'Continuar',
+    defaultMessage: 'Continue',
   },
   upgradePlanBtnText: {
     id: 'studioHome.upgradePlanBtnText',
-    defaultMessage: 'Nueva Suscripción',
+    defaultMessage: 'Upgrade subscription',
   },
   upgradePlanBtn: {
     id: 'studioHome.upgradePlanBtn',
-    defaultMessage: 'Suscríbete Aquí',
+    defaultMessage: 'Subscribe here',
   },
   headingTitle2: {
     id: 'studioHome.headingTitle',
-    defaultMessage: 'Gestión de Cursos',
+    defaultMessage: 'Course management',
   },
   confirmDeleteTitle: {
     id: 'cardItem.confirmDeleteTitle',
-    defaultMessage: 'Borrar Courso',
+    defaultMessage: 'Delete course',
   },
   confirmDeleteBody: {
     id: 'cardItem.confirmDeleteBody',
-    defaultMessage: '¿Estás seguro de que deseas eliminar el curso "{displayName}"?',
+    defaultMessage: 'Are you sure you want to delete the course "{displayName}"?',
   },
   confirmDeleteBody2: {
     id: 'cardItem.confirmDeleteBody2',
-    defaultMessage: 'Esta acción eliminara los siguientes datos y no se podra deshacer.',
+    defaultMessage: 'This action will remove the following data and cannot be undone.',
   },
   nextConfirmButton: {
     id: 'cardItem.nextConfirmButton',
-    defaultMessage: 'Si, Continuar',
+    defaultMessage: 'Yes, continue',
   },
   finalDeleteTitle: {
     id: 'cardItem.finalDeleteTitle',
-    defaultMessage: 'Estás realmente seguro?',
+    defaultMessage: 'Are you absolutely sure?',
   },
   finalConfirmBody: {
     id: 'cardItem.finalDeleteBody',
-    defaultMessage: 'Esta es tu última oportunidad para confirmar la eliminación del curso "{displayName}".',
+    defaultMessage: 'This is your last chance to confirm deletion of the course "{displayName}".',
   },
   confirmDeleteButton: {
     id: 'cardItem.confirmDeleteButton',
-    defaultMessage: 'Si, Borrar',
+    defaultMessage: 'Yes, delete',
   },
   cancelButton: {
     id: 'cardItem.cancelButton',
-    defaultMessage: 'Cancelar',
+    defaultMessage: 'Cancel',
   },
   deleteCourseButton: {
     id: 'cardItem.deleteCourseButton',
-    defaultMessage: 'Borrar Courso',
+    defaultMessage: 'Delete course',
   },
   liDetails1: {
     id: 'studio.home.liDetails1',
-    defaultMessage: 'Curso: "{displayName}".'
+    defaultMessage: 'Course: "{displayName}".'
   },
   liDetails2: {
     id: 'studio.home.liDetails2',
-    defaultMessage: 'Datos asociados al curso'
+    defaultMessage: 'Data associated with the course'
   },
   liDetails3: {
     id: 'studio.home.liDetails3',
-    defaultMessage: 'Historial de los alumnos'
+    defaultMessage: 'Learner history'
   },
   liDetails4: {
     id: 'studio.home.liDetails4',
-    defaultMessage: 'Información de progresos'
+    defaultMessage: 'Progress information'
   },
   liDetails5: {
     id: 'studio.home.liDetails5',
-    defaultMessage: 'Certificados'
+    defaultMessage: 'Certificates'
   }
 });
 

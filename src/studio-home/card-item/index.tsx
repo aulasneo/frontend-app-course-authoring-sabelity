@@ -18,6 +18,7 @@ import { COURSE_CREATOR_STATES } from '../../constants';
 import { getStudioHomeData } from '../data/selectors';
 import messages from '../messages';
 import { trimSlashes } from './utils';
+import { deleteCourse } from '../service-sabelity';
 
 interface BaseProps {
   displayName: string;
@@ -86,20 +87,17 @@ const CardItem: React.FC<Props> = ({
   const handleCloseFeedbackModal = () => setShowFeedbackModal(false);
 
   const handleConfirmDelete = async () => {
-    const deleteUrl = `${getConfig().STUDIO_BASE_URL}/api/v1/courses/${courseKey}/delete/`;
+    console.log('[CardItem] handleConfirmDelete courseKey:', courseKey);
     try {
-      const httpClient = getAuthenticatedHttpClient();
-      const response = await httpClient.get(deleteUrl, {
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-      });
-
-      if (response.status === 204 || response.status === 200) {
+      const result = await deleteCourse(courseKey || '');
+      console.log('[CardItem] deleteCourse result:', result);
+      if (courseKey) {
         setFeedbackMessage(`El curso "${courseKey}" se eliminó correctamente.`);
       } else {
         setFeedbackMessage(`Error al eliminar el curso "${courseKey}" || 'Error desconocido.'`);
       }
     } catch (error: any) {
+      console.error('[CardItem] deleteCourse error:', error?.response?.status, error?.response?.data || error);
       setFeedbackMessage(`Error al eliminar el curso "${courseKey}": ${error.message || 'Error desconocido.'}`);
     } finally {
       setShowConfirmModal(false);
