@@ -77,12 +77,10 @@ const StudioHome = () => {
     const fetchUserInventory = async () => {
       try {
         const inventory = await getUserInventory();
-        console.log('[StudioHome] User inventory:', inventory);
         // planLimit = totalCourses desde el inventario (cursos totales del plan)
         setPlanLimit(inventory.totalCourses || 0);
         // assignedCoursesCount = cursos ya creados por el usuario (instructor)
         setAssignedCoursesCount(inventory.assignedCoursesCount || 0);
-        console.log('[StudioHome] Assigned courses count:', inventory.assignedCoursesCount);
         // availableCourses = totalCourses - assignedCoursesCount (ya viene calculado del backend)
         setAvailableCourses(inventory.availableCourses || 0);
       } catch (error: any) {
