@@ -27,11 +27,12 @@ const TabsSection = ({
   isPaginationCoursesEnabled,
   librariesV1Enabled,
   librariesV2Enabled,
+  planLimit,
+  availableCourses,
   isSuperuser,
   isAlertVisible,
   setIsAlertVisible,
   handleUpgradePlan,
-  planLimit,
 }) => {
   const dispatch = useDispatch();
   const intl = useIntl();
@@ -106,6 +107,7 @@ const TabsSection = ({
           coursesCount={coursesCount}
           isEnabledPagination={isPaginationCoursesEnabled}
           planLimit={planLimit}
+          availableCourses={availableCourses}
           isSuperuser={isSuperuser}
           isAlertVisible={isAlertVisible}
           setIsAlertVisible={setIsAlertVisible}
@@ -217,6 +219,8 @@ TabsSection.propTypes = {
   isPaginationCoursesEnabled: PropTypes.bool,
   librariesV1Enabled: PropTypes.bool,
   librariesV2Enabled: PropTypes.bool,
+  planLimit: PropTypes.number,
+  availableCourses: PropTypes.number,
 };
 
 export default TabsSection;

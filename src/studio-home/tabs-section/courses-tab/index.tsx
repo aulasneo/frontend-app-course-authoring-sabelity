@@ -45,6 +45,7 @@ interface Props {
   coursesCount: number;
   isEnabledPagination?: boolean;
   planLimit: number;
+  availableCourses: number;
   isSuperuser: boolean;
   isAlertVisible: boolean;
   setIsAlertVisible: (visible: boolean) => void;
@@ -62,6 +63,7 @@ const CoursesTab: React.FC<Props> = ({
   coursesCount = 0,
   isEnabledPagination = false,
   planLimit,
+  availableCourses,
   isSuperuser,
   isAlertVisible,
   setIsAlertVisible,
@@ -199,6 +201,7 @@ const CoursesTab: React.FC<Props> = ({
             onClickNewCourse={onClickNewCourse}
             planLimit={planLimit}
             coursesCount={coursesCount}
+            availableCourses={availableCourses}
             isSuperuser={isSuperuser}
             isAlertVisible={isAlertVisible}
             setIsAlertVisible={setIsAlertVisible}

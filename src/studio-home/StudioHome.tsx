@@ -266,11 +266,12 @@ const StudioHome = () => {
               isPaginationCoursesEnabled={isPaginationCoursesEnabled}
               librariesV1Enabled={librariesV1Enabled}
               librariesV2Enabled={librariesV2Enabled}
-              planLimit={planLimit}
               isSuperuser={isSuperuser}
               isAlertVisible={isAlertVisible}
               setIsAlertVisible={setIsAlertVisible}
               handleUpgradePlan={handleUpgradePlan}
+              planLimit={planLimit}
+              availableCourses={availableCourses}
             />
           </section>
         </Layout.Element>

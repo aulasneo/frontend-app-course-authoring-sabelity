@@ -77,6 +77,7 @@ const ContactAdministrator = ({
   onClickNewCourse,
   planLimit,
   coursesCount,
+  availableCourses,
   isSuperuser,
   isAlertVisible,
   setIsAlertVisible,
@@ -85,7 +86,8 @@ const ContactAdministrator = ({
   const { studioShortName } = useSelector(getStudioHomeData);
 
   const handleClick = () => {
-    if (!isSuperuser && coursesCount >= planLimit) {
+    // Usa availableCourses como fuente de verdad: si no hay cursos disponibles, muestra el modal
+    if (!isSuperuser && planLimit > 0 && availableCourses <= 0) {
       setIsAlertVisible(true);
     } else {
       onClickNewCourse();
@@ -169,6 +171,7 @@ ContactAdministrator.propTypes = {
   onClickNewCourse: PropTypes.func.isRequired,
   planLimit: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   coursesCount: PropTypes.number.isRequired,
+  availableCourses: PropTypes.number.isRequired,
   isSuperuser: PropTypes.bool.isRequired,
   isAlertVisible: PropTypes.bool.isRequired,
   setIsAlertVisible: PropTypes.func.isRequired,
