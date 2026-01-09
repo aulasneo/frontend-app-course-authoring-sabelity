@@ -127,13 +127,6 @@ const StudioHome = () => {
      }
    }, [planLimit, isSuperuser, inventoryLoaded]);
 
-  useEffect(() => {
-    // Mostrar alerta de límite alcanzado en función del inventario (sin cursos disponibles)
-    if (!isSuperuser && inventoryLoaded && planLimit > 0 && availableCourses <= 0) {
-      setIsAlertVisible(true);
-    }
-  }, [availableCourses, planLimit, isSuperuser, inventoryLoaded]);
-
   const handleUpgradePlan = () => {
     const redirectUpgradePlan = `${getConfig().SABELITY_URL}`;
     if (redirectUpgradePlan) {
