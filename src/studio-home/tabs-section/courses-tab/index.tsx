@@ -44,11 +44,11 @@ interface Props {
   numPages: number;
   coursesCount: number;
   isEnabledPagination?: boolean;
-  planLimit: number;
-  isSuperuser: boolean;
-  isAlertVisible: boolean;
-  setIsAlertVisible: (visible: boolean) => void;
-  handleUpgradePlan: () => void;
+  planLimit?: number;
+  isSuperuser?: boolean;
+  isAlertVisible?: boolean;
+  setIsAlertVisible?: (visible: boolean) => void;
+  handleUpgradePlan?: () => void;
 }
 
 const CoursesTab: React.FC<Props> = ({
@@ -61,11 +61,11 @@ const CoursesTab: React.FC<Props> = ({
   numPages = 0,
   coursesCount = 0,
   isEnabledPagination = false,
-  planLimit,
-  isSuperuser,
-  isAlertVisible,
-  setIsAlertVisible,
-  handleUpgradePlan,
+  planLimit = 0,
+  isSuperuser = false,
+  isAlertVisible = false,
+  setIsAlertVisible = () => {},
+  handleUpgradePlan = () => {},
 }) => {
   const dispatch = useDispatch();
   const intl = useIntl();

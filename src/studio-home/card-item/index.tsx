@@ -184,6 +184,7 @@ const CardItem: React.FC<Props> = ({
           className="p-4"
           title={intl.formatMessage(messages.confirmDeleteTitle)}
           isOpen={showModal}
+          isOverflowVisible={false}
           onClose={handleCloseModal}
         >
           <ModalDialog.Body>
@@ -213,6 +214,7 @@ const CardItem: React.FC<Props> = ({
           className="p-4"
           title={intl.formatMessage(messages.finalDeleteTitle)}
           isOpen={showConfirmModal}
+          isOverflowVisible={false}
           onClose={handleCloseConfirmModal}
         >
           <ModalDialog.Body>
@@ -234,6 +236,7 @@ const CardItem: React.FC<Props> = ({
           className="p-4"
           title="Resultado de la operación"
           isOpen={showFeedbackModal}
+          isOverflowVisible={false}
           onClose={handleCloseFeedbackModal}
         >
           <ModalDialog.Body>

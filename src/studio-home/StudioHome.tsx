@@ -323,7 +323,8 @@ const StudioHome = () => {
               <ModalDialog
                 isOpen={isAlertVisible}
                 title={intl.formatMessage(messages.planLimitReachedTitle)}
-                size="medium"
+                size="md"
+                isOverflowVisible={false}
                 onClose={() => setIsAlertVisible(false)}
                 className="alert-content-plan mt-4"
               >
