@@ -69,6 +69,110 @@ const messages = defineMessages({
     id: 'course-authoring.studio-home.organization.input.no-options',
     defaultMessage: 'No options',
   },
+  addNewCourseBtnText2: {
+    id: 'studioHome.addNewCourseBtnText',
+    defaultMessage: 'Create course',
+  },
+  planLimitReachedTitle: {
+    id: 'studioHome.planLimitReachedTitle',
+    defaultMessage: 'Subscription limit reached',
+  },
+  planLimitReachedMessage: {
+    id: 'studioHome.planLimitReachedMessage',
+    defaultMessage: 'Your current subscription allows a maximum of {limit} courses.',
+  },
+  planLimitReachedMessage2: {
+    id: 'studioHome.planLimitReachedMessage2',
+    defaultMessage: 'You have currently created {coursesCount} courses.',
+  },
+  planLimitReachedMessage3: {
+    id: 'studioHome.planLimitReachedMessage3',
+    defaultMessage: 'Please upgrade your subscription to create new courses.',
+  },
+  summaryTotalCoursesLabel: {
+    id: 'studioHome.summaryTotalCoursesLabel',
+    defaultMessage: 'Total courses:',
+  },
+  summaryCoursesInUseLabel: {
+    id: 'studioHome.summaryCoursesInUseLabel',
+    defaultMessage: 'Courses in use:',
+  },
+  summaryAvailableCoursesLabel: {
+    id: 'studioHome.summaryAvailableCoursesLabel',
+    defaultMessage: 'Available courses:',
+  },
+  continueBtnText: {
+    id: 'studioHome.continueBtnText',
+    defaultMessage: 'Continue',
+  },
+  upgradePlanBtnText: {
+    id: 'studioHome.upgradePlanBtnText',
+    defaultMessage: 'Upgrade subscription',
+  },
+  upgradePlanBtn: {
+    id: 'studioHome.upgradePlanBtn',
+    defaultMessage: 'Subscribe here',
+  },
+  headingTitle2: {
+    id: 'studioHome.headingTitle',
+    defaultMessage: 'Course management',
+  },
+  confirmDeleteTitle: {
+    id: 'cardItem.confirmDeleteTitle',
+    defaultMessage: 'Delete course',
+  },
+  confirmDeleteBody: {
+    id: 'cardItem.confirmDeleteBody',
+    defaultMessage: 'Are you sure you want to delete the course "{displayName}"?',
+  },
+  confirmDeleteBody2: {
+    id: 'cardItem.confirmDeleteBody2',
+    defaultMessage: 'This action will remove the following data and cannot be undone.',
+  },
+  nextConfirmButton: {
+    id: 'cardItem.nextConfirmButton',
+    defaultMessage: 'Yes, continue',
+  },
+  finalDeleteTitle: {
+    id: 'cardItem.finalDeleteTitle',
+    defaultMessage: 'Are you absolutely sure?',
+  },
+  finalConfirmBody: {
+    id: 'cardItem.finalDeleteBody',
+    defaultMessage: 'This is your last chance to confirm deletion of the course "{displayName}".',
+  },
+  confirmDeleteButton: {
+    id: 'cardItem.confirmDeleteButton',
+    defaultMessage: 'Yes, delete',
+  },
+  cancelButton: {
+    id: 'cardItem.cancelButton',
+    defaultMessage: 'Cancel',
+  },
+  deleteCourseButton: {
+    id: 'cardItem.deleteCourseButton',
+    defaultMessage: 'Delete course',
+  },
+  liDetails1: {
+    id: 'studio.home.liDetails1',
+    defaultMessage: 'Course: "{displayName}".'
+  },
+  liDetails2: {
+    id: 'studio.home.liDetails2',
+    defaultMessage: 'Data associated with the course'
+  },
+  liDetails3: {
+    id: 'studio.home.liDetails3',
+    defaultMessage: 'Learner history'
+  },
+  liDetails4: {
+    id: 'studio.home.liDetails4',
+    defaultMessage: 'Progress information'
+  },
+  liDetails5: {
+    id: 'studio.home.liDetails5',
+    defaultMessage: 'Certificates'
+  }
 });
 
 export default messages;

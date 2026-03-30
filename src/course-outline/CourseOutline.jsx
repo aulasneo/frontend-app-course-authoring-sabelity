@@ -514,6 +514,15 @@ const CourseOutline = ({ courseId }) => {
           {toastMessage}
         </Toast>
       )}
+      {toastMessage && (
+        <Toast
+          show
+          onClose={/* istanbul ignore next */ () => setToastMessage(null)}
+          data-testid="taxonomy-toast"
+        >
+          {toastMessage}
+        </Toast>
+      )}
     </>
   );
 };
