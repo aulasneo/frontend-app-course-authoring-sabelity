@@ -1,0 +1,73 @@
+src/studio-home/card-item/DeleteCourse.tsx
+  s_53ed66d8968c64::t_85582e5feb3be7 1-126
+src/studio-home/card-item/index.tsx
+  s_53ed66d8968c64::t_85582e5feb3be7 26,191,247,266-267,323-331
+src/studio-home/service-sabelity.js
+  s_53ed66d8968c64::t_85582e5feb3be7 1-3,6-9,11-12,14-15,17-19,21-31,33-43,45-59,61-64,66-84,86-92,94-97,99-115,117-120,122-137,139-141,143-145,147-149,151-165,167-178,180-195,197-205,207-212,214-216,218-232,234-246,248-274,276-293,295-296,298-301,303-308,310-312,314-331,333-334,336-342,344-346,348-352,354-356,358-379,381-389,391-395,397-399,401-415,417-421,423-425,427-441,443-445,447-461
+  s_53ed66d8968c64::t_16809f2906715a 4-5,10,13,16,20,32,44,60,65,85,93,98,116,121,138,142,146,150,166,179,196,206,213,217,233,247,275,294,297,302,309,313,332,335,343,347,353,357,380,390,396,400,416,422,426,442,446
+src/studio-home/tabs-section/index.tsx
+  s_53ed66d8968c64::t_85582e5feb3be7 18,32,80,137
+src/studio-home/StudioHome.test.tsx
+  s_53ed66d8968c64::t_70f0125b588083 18,25-28,72-103
+  s_53ed66d8968c64::t_f209a6c698bc7d 104
+src/studio-home/tabs-section/courses-tab/index.tsx
+  s_53ed66d8968c64::t_85582e5feb3be7 36,53,96,153,169,266
+src/studio-home/StudioHome.tsx
+  s_53ed66d8968c64::t_85582e5feb3be7 1,8,30-59,65-69,95-97,106-155,193,214-220,228-242,244,284,288,310-365
+  s_53ed66d8968c64::t_0c1c445e36380c 243
+src/studio-home/messages.ts
+  s_53ed66d8968c64::t_5d46ae73996abe 84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,167-184
+  s_53ed66d8968c64::t_74c10c19e2c481 81-83,85-87,89-91,93-95,97-99,101-103,105-107,109-111,113-115,117-119,121-123,125-127,129-131,133-135,137-139,141-143,145-147,149-151,153-155,157-159,161-163,165-166
+src/studio-home/card-item/CardItem.test.tsx
+  s_53ed66d8968c64::t_70f0125b588083 59-69
+src/studio-home/card-item/DeleteCourse.test.tsx
+  s_53ed66d8968c64::t_70f0125b588083 1-38
+src/__mocks__.ts
+  s_53ed66d8968c64::t_4bd5d8fde75468 1-4
+src/advanced-settings/__mocks__.ts
+  s_53ed66d8968c64::t_af595cf7b8b85f 1
+src/certificates/__mocks__.ts
+  s_53ed66d8968c64::t_557ba1f0108837 1-3
+src/content-tags-drawer/__mocks__.ts
+  s_53ed66d8968c64::t_f9e4c6d359f0f4 1-6
+src/course-outline/__mocks__.ts
+  s_53ed66d8968c64::t_a06424d18f030a 1-6
+src/course-team/__mocks__.ts
+  s_53ed66d8968c64::t_2ebf59188aab87 1-3
+src/course-unit/__mocks__.ts
+  s_53ed66d8968c64::t_a9eea5069669d0 1-6
+src/course-updates/__mocks__.ts
+  s_53ed66d8968c64::t_d94c45ee3ca274 1-2
+src/export-page/__mocks__.ts
+  s_53ed66d8968c64::t_322ea85d3a5148 1
+src/generic/__mocks__.ts
+  s_53ed66d8968c64::t_9dfe300c24201a 1
+src/group-configurations/__mocks__.ts
+  s_53ed66d8968c64::t_e5f80fa864045a 1-5
+src/help-urls/__mocks__.ts
+  s_53ed66d8968c64::t_5a5cc1f0e6f900 1
+src/library-authoring/__mocks__.ts
+  s_53ed66d8968c64::t_74d7046c65c57f 1
+src/schedule-and-details/__mocks__.ts
+  s_53ed66d8968c64::t_cc9562660ea18c 1-2
+src/taxonomy/__mocks__.ts
+  s_53ed66d8968c64::t_44eafa9dc169a3 1
+src/textbooks/__mocks__.ts
+  s_53ed66d8968c64::t_2b7eee65c0601f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe8dc07ca036b3bdf09eb829a4bbe0bb45c5655a",
+  "prompts": {},
+  "sessions": {
+    "s_53ed66d8968c64": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a17a7b-373b-7372-8b91-ec1038c509bd",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Andrés González <andres@aulasneo.com>"
+    }
+  }
+}
