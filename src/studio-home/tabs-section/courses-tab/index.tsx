@@ -33,6 +33,7 @@ export interface MigrationStatusProps {
 }
 
 interface CardListProps {
+  canRerunCourse?: boolean;
   currentPage: number;
   handlePageSelected: (page: any) => void;
   handleCleanFilters: () => void;
@@ -49,6 +50,7 @@ interface CardListProps {
 
 const CardList = ({
   currentPage,
+  canRerunCourse = true,
   handlePageSelected,
   handleCleanFilters,
   onClickCard,
@@ -91,6 +93,7 @@ const CardList = ({
                 url,
               }) => (
                 <CardItem
+                  canRerunCourse={canRerunCourse}
                   key={courseKey}
                   courseKey={courseKey}
                   onClick={() => onClickCard?.(courseKey)}
@@ -147,6 +150,7 @@ const CardList = ({
 };
 
 interface Props {
+  canRerunCourse?: boolean;
   showNewCourseContainer?: boolean;
   onClickNewCourse?: () => void;
   isShowProcessing?: boolean;
@@ -162,6 +166,7 @@ export const CoursesList: React.FC<Props> = ({
   selectedCourseId,
   handleSelect,
   cardMigrationStatusWidget,
+  canRerunCourse = true,
 }) => {
   const dispatch = useDispatch();
   const intl = useIntl();
@@ -258,6 +263,7 @@ export const CoursesList: React.FC<Props> = ({
             ) :
             (
               <CardList
+                canRerunCourse={canRerunCourse}
                 currentPage={currentPage}
                 handlePageSelected={handlePageSelected}
                 handleCleanFilters={handleCleanFilters}

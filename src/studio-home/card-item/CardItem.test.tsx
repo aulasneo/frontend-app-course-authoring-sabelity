@@ -56,6 +56,17 @@ describe('<CardItem />', () => {
     expect(courseTitleLink).toHaveAttribute('href', `${getConfig().STUDIO_BASE_URL}${props.url}`);
     expect(screen.getByText(`${props.org} / ${props.number}`)).toBeInTheDocument();
   });
+  it('hides rerun when the subscription has no available courses', () => {
+    render(<CardItem {...studioHomeMock.archivedCourses[0]} canRerunCourse={false} />);
+    fireEvent.click(screen.getByRole('button', { name: /course actions/i }));
+    expect(screen.queryByText(messages.btnReRunText.defaultMessage)).not.toBeInTheDocument();
+  });
+
+  it('hides deletion in course selection mode', () => {
+    render(<CardItem {...studioHomeMock.archivedCourses[0]} selectMode="single" selectPosition="card" />);
+    expect(screen.queryByRole('button', { name: 'Delete course' })).not.toBeInTheDocument();
+  });
+
   it('should hide rerun button if disallowed', () => {
     const props = studioHomeMock.archivedCourses[0];
     // Update our mocked redux data:

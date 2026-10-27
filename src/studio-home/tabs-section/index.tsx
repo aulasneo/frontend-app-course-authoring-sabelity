@@ -15,6 +15,7 @@ import { CoursesList } from './courses-tab';
 import { WelcomeLibrariesV2Alert } from './libraries-v2-tab/WelcomeLibrariesV2Alert';
 
 interface Props {
+  canRerunCourse?: boolean;
   showNewCourseContainer: boolean;
   onClickNewCourse: () => void;
   isShowProcessing: boolean;
@@ -28,6 +29,7 @@ const TabsSection = ({
   isShowProcessing,
   librariesV1Enabled,
   librariesV2Enabled,
+  canRerunCourse = true,
 }: Props) => {
   const intl = useIntl();
   const navigate = useNavigate();
@@ -75,6 +77,7 @@ const TabsSection = ({
         title={intl.formatMessage(messages.coursesTabTitle)}
       >
         <CoursesList
+          canRerunCourse={canRerunCourse}
           showNewCourseContainer={showNewCourseContainer}
           onClickNewCourse={onClickNewCourse}
           isShowProcessing={isShowProcessing}
@@ -131,7 +134,7 @@ const TabsSection = ({
     }
 
     return tabs;
-  }, [showNewCourseContainer, migrationFilter, isShowProcessing]);
+  }, [showNewCourseContainer, migrationFilter, isShowProcessing, canRerunCourse, onClickNewCourse]);
 
   const handleSelectTab = (tab: TabKeyType) => {
     if (tab === TABS_LIST.courses) {

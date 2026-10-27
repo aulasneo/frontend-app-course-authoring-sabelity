@@ -15,11 +15,16 @@ import { COURSE_CREATOR_STATES } from '../constants';
 import studioHomeMock from './__mocks__/studioHomeMock';
 import { getStudioHomeApiUrl } from './data/api';
 import { StudioHome } from '.';
+import { getUserInventory } from './service-sabelity';
 
 const {
   studioShortName,
   studioRequestEmail,
 } = studioHomeMock;
+
+jest.mock('./service-sabelity', () => ({
+  getUserInventory: jest.fn().mockResolvedValue({ totalCourses: 10, assignedCoursesCount: 2, availableCourses: 8 }),
+}));
 
 const mockUseSelector = jest.fn();
 jest.spyOn(reactRedux, 'useSelector').mockImplementation(mockUseSelector);
@@ -62,6 +67,39 @@ describe('<StudioHome />', () => {
       const mocks = initializeMocks();
       mocks.axiosMock.onGet(getStudioHomeApiUrl()).reply(200, studioHomeMock);
       mockUseSelector.mockReturnValue(studioHomeMock);
+    });
+
+    it('blocks course creation when subscription inventory is exhausted', async () => {
+      jest.mocked(getUserInventory).mockResolvedValueOnce({
+        totalCourses: 2,
+        assignedCoursesCount: 2,
+        availableCourses: 0,
+      });
+      mockUseSelector.mockReturnValue({ ...studioHomeMock, courseCreatorStatus: COURSE_CREATOR_STATES.granted });
+      render(<StudioHome />, { path: '/home' });
+      expect(await screen.findByRole('dialog', { name: 'Subscription limit reached' })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      fireEvent.click(within(getHeaderElement()).getByRole('button', { name: 'New course' }));
+      expect(screen.getByRole('dialog', { name: 'Subscription limit reached' })).toBeInTheDocument();
+    });
+
+    it('exempts superusers from exhausted subscription limits', async () => {
+      document.cookie = `edx-jwt-cookie-header-payload=header.${btoa(JSON.stringify({ superuser: true }))}`;
+      jest.mocked(getUserInventory).mockResolvedValueOnce({
+        totalCourses: 2,
+        assignedCoursesCount: 2,
+        availableCourses: 0,
+      });
+      mockUseSelector.mockReturnValue({ ...studioHomeMock, courseCreatorStatus: COURSE_CREATOR_STATES.granted });
+      try {
+        render(<StudioHome />, { path: '/home' });
+        await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100'));
+        expect(screen.queryByRole('dialog', { name: 'Subscription limit reached' })).not.toBeInTheDocument();
+        fireEvent.click(within(getHeaderElement()).getByRole('button', { name: 'New course' }));
+        expect(screen.queryByRole('dialog', { name: 'Subscription limit reached' })).not.toBeInTheDocument();
+      } finally {
+        document.cookie = 'edx-jwt-cookie-header-payload=; Max-Age=0';
+      }
     });
 
     it('should render page and page title correctly', async () => {

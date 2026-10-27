@@ -23,6 +23,7 @@ import { COURSE_CREATOR_STATES } from '@src/constants';
 import classNames from 'classnames';
 import { getStudioHomeData } from '../data/selectors';
 import messages from '../messages';
+import DeleteCourse from './DeleteCourse';
 
 export const PrevToNextName = ({ from, to }: { from: React.ReactNode; to?: React.ReactNode; }) => (
   <Stack direction="horizontal" gap={2}>
@@ -187,6 +188,7 @@ const SelectAction = ({
 };
 
 interface BaseProps {
+  canRerunCourse?: boolean;
   displayName: string;
   onClick?: () => void;
   org: string;
@@ -242,6 +244,7 @@ export const CardItem: React.FC<Props> = ({
   titleSecondaryLink,
   cardStatusWidget,
   scrollIntoView = false,
+  canRerunCourse = true,
 }) => {
   const {
     allowCourseReruns,
@@ -260,7 +263,8 @@ export const CardItem: React.FC<Props> = ({
   const showActionsMenu = !(readOnlyItem || isLibraries || selectMode !== undefined);
   const isShowRerunLink = allowCourseReruns
     && rerunCreatorStatus
-    && courseCreatorStatus === COURSE_CREATOR_STATES.granted;
+    && courseCreatorStatus === COURSE_CREATOR_STATES.granted
+    && canRerunCourse;
   const title = (displayName ?? '').trim().length ? displayName : courseKey;
 
   const getSubtitle = useCallback(() => {
@@ -316,12 +320,15 @@ export const CardItem: React.FC<Props> = ({
               />
             ) :
             (
-              <CardMenu
-                showMenu={showActionsMenu}
-                isShowRerunLink={isShowRerunLink}
-                rerunLink={rerunLink}
-                lmsLink={lmsLink}
-              />
+              <Stack direction="horizontal" gap={2}>
+                <CardMenu
+                  showMenu={showActionsMenu}
+                  isShowRerunLink={isShowRerunLink}
+                  rerunLink={rerunLink}
+                  lmsLink={lmsLink}
+                />
+                {showActionsMenu && <DeleteCourse courseKey={courseKey} displayName={displayName} />}
+              </Stack>
             )}
         />
         {cardStatusWidget && (
